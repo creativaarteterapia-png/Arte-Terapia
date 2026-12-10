@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creativa Arteterapia · Crear para conocerte</title>
+  <meta name="description" content="Arteterapia en Ñuñoa, Santiago: terapia creativa, arte y bienestar para niños, adolescentes y adultos. Importa el proceso, no el resultado.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="brand" aria-label="Creativa Arteterapia, ir al inicio">
+        <img src="assets/img/logo.png" alt="" width="44" height="44">
+        <span class="brand__text">Creativa<small>arteterapia</small></span>
+      </a>
+
+      <nav class="nav__menu" id="menu" aria-label="Navegación principal">
+        <a href="#inicio" class="nav__link">Inicio</a>
+        <a href="#experiencia" class="nav__link">Explora</a>
+        <a href="#quienes" class="nav__link">Quiénes somos</a>
+        <a href="#servicios" class="nav__link">Servicios</a>
+        <a href="#metodo" class="nav__link">Método</a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+
+      <a href="#contacto" class="btn btn--primary btn--sm nav__cta">Solicitar entrevista</a>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO / CARRUSEL ============ -->
+    <section class="hero" id="inicio" aria-label="Destacados">
+      <canvas class="hero__canvas" id="particles" aria-hidden="true"></canvas>
+
+      <div class="carousel" id="carousel" aria-roledescription="carrusel">
+
+        <article class="slide is-active" data-index="0">
+          <div class="slide__art slide__art--crear" aria-hidden="true"></div>
+          <div class="container slide__content">
+            <p class="eyebrow">01 · Crear</p>
+            <h1>¿Qué color tiene <em>hoy</em> tu mundo interior?</h1>
+            <p class="lead">No necesitas saber dibujar. Solo darte permiso para explorar.</p>
+            <div class="slide__actions">
+              <a href="#quienes" class="btn btn--primary">Descubre cómo trabajamos</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide" data-index="1" aria-hidden="true">
+          <div class="slide__art slide__art--jugar" aria-hidden="true"></div>
+          <div class="container slide__content">
+            <p class="eyebrow">02 · Jugar</p>
+            <p class="slide__title">Jugar también es <em>aprender a sentir</em></p>
+            <p class="lead">Arte, juego y movimiento para practicar atención, memoria y autocontrol.</p>
+            <div class="slide__actions">
+              <a href="#servicios" class="btn btn--primary">Conoce el espacio para niños</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide" data-index="2" aria-hidden="true">
+          <div class="slide__art slide__art--compartir" aria-hidden="true"></div>
+          <div class="container slide__content">
+            <p class="eyebrow">03 · Compartir</p>
+            <p class="slide__title">Tu historia merece un <em>lugar donde expresarse</em></p>
+            <p class="lead">Acompañamiento individual y grupal, a tu ritmo.</p>
+            <div class="slide__actions">
+              <a href="#contacto" class="btn btn--primary">Agenda tu primera entrevista</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="carousel__controls container">
+          <div class="dots" id="dots" role="tablist" aria-label="Elegir diapositiva"></div>
+          <a href="#experiencia" class="scroll-hint">Explora ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA INTERACTIVA ============ -->
+    <section class="section section--experience" id="experiencia">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Experiencia interactiva</p>
+          <h2>¿Cómo llegas <em>hoy</em>?</h2>
+          <p class="section__lead">Elige cómo te sientes y recibe un ejercicio de 3 minutos.</p>
+        </header>
+
+        <div class="moods reveal" role="radiogroup" aria-label="¿Cómo llegas hoy?">
+          <button class="mood" role="radio" aria-checked="false" data-mood="ruido">
+            <span class="mood__icon" aria-hidden="true">◌</span>
+            <span class="mood__title">Con mucho ruido en la cabeza</span>
+          </button>
+          <button class="mood" role="radio" aria-checked="false" data-mood="energia">
+            <span class="mood__icon" aria-hidden="true">◐</span>
+            <span class="mood__title">Sin energía</span>
+          </button>
+          <button class="mood" role="radio" aria-checked="false" data-mood="explorar">
+            <span class="mood__icon" aria-hidden="true">✦</span>
+            <span class="mood__title">Con ganas de explorar</span>
+          </button>
+        </div>
+
+        <div class="exercise reveal" id="exercise" hidden>
+          <div class="timer" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="timer__track" cx="60" cy="60" r="52"></circle>
+              <circle class="timer__bar" id="timerBar" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span class="timer__text" id="timerText">03:00</span>
+          </div>
+
+          <div class="exercise__body">
+            <p class="eyebrow" id="exTag"></p>
+            <h3 id="exTitle"></h3>
+            <p class="exercise__text" id="exText"></p>
+            <div class="exercise__controls">
+              <button class="btn btn--ghost btn--sm" id="exStart" type="button">Iniciar 3 minutos</button>
+              <button class="btn btn--ghost btn--sm" id="exReset" type="button">Reiniciar</button>
+            </div>
+            <div class="exercise__done" id="exDone" hidden>
+              <p>¿Quieres seguir explorando con acompañamiento?</p>
+              <a href="#contacto" class="btn btn--primary">Solicitar entrevista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACCESOS POR PÚBLICO ============ -->
+    <section class="section" id="accesos">
+      <div class="container">
+        <div class="cards-3">
+          <a href="#servicios" class="access-card reveal" data-target="semillas">
+            <span class="access-card__tag">Niños</span>
+            <h3>Para niños:<br>crear jugando</h3>
+            <p>Expresar emociones jugando y practicar atención, voluntad y autocontrol.</p>
+            <span class="access-card__more">Ver programas →</span>
+          </a>
+          <a href="#servicios" class="access-card reveal" data-target="mi-territorio">
+            <span class="access-card__tag">Adolescentes</span>
+            <h3>Para adolescentes:<br>tu espacio sin juicio</h3>
+            <p>Un lugar para identidad, estrés y metas, a tu ritmo.</p>
+            <span class="access-card__more">Ver programas →</span>
+          </a>
+          <a href="#servicios" class="access-card reveal" data-target="volver-a-crear">
+            <span class="access-card__tag">Adultos</span>
+            <h3>Para adultos:<br>vuelve a crear</h3>
+            <p>Reconectar con tu mundo interior y desbloquear la creatividad.</p>
+            <span class="access-card__more">Ver programas →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUÉ ENTRENAMOS ============ -->
+    <section class="section section--alt" id="entrenamos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Qué entrenamos</p>
+          <h2>Cuatro habilidades que <em>se practican</em></h2>
+          <p class="section__lead">La creatividad es una destreza que se entrena, no un don exclusivo.</p>
+        </header>
+        <div class="skills reveal" id="skills"></div>
+      </div>
+    </section>
+
+    <!-- ============ QUIÉNES SOMOS ============ -->
+    <section class="section" id="quienes">
+      <div class="container">
+        <div class="about reveal">
+          <figure class="about__figure">
+            <img src="assets/img/fachada.jpg" alt="Fachada del Centro Violeta en Ñuñoa, Santiago, donde se realizan las sesiones" loading="lazy">
+            <figcaption>Centro Violeta · Ñuñoa, Santiago</figcaption>
+          </figure>
+          <div class="about__text">
+            <p class="eyebrow">Quiénes somos</p>
+            <h2>Un espacio para crear, sentir y <em>conocerte</em>.</h2>
+            <p>«Creativa arteterapia» nace en Santiago de Chile, a partir de una convicción: todas las personas tienen capacidad creativa y pueden cultivarla.</p>
+            <p>Surgimos en 2020, en pleno confinamiento, con sesiones online para aliviar el aislamiento y los efectos socioemocionales del encierro. Hoy acompañamos a niños, adolescentes y adultos en procesos donde las artes visuales, escénicas y ancestrales ayudan a atravesar crisis, separaciones, duelos o simplemente profundizar en el autoconocimiento.</p>
+            <p>A través de la forma, el color, el sonido, la escritura, la danza y el canto entrenamos la creatividad, la confianza y la autoimagen.</p>
+            <blockquote class="definition">
+              La arteterapia es una técnica psicoterapéutica alternativa con mediación artística: el arte es el elemento co-facilitador del proceso. <strong>No reemplaza la terapia psicológica.</strong>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="mvv" id="mvv"></div>
+
+        <div class="team-block reveal">
+          <header class="section__head section__head--left">
+            <p class="eyebrow">Equipo</p>
+            <h2>Tres miradas, <em>un mismo</em> acompañamiento.</h2>
+          </header>
+          <div class="team" id="team"></div>
+          <p class="brand-note">Cuidado de marca: «Volver a crear» toma inspiración metodológica de las prácticas artísticas cotidianas, la antroposofía y el modelo pedagógico Waldorf.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÉTODO ============ -->
+    <section class="section section--alt" id="metodo">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Nuestro método</p>
+          <h2>Tres movimientos, <em>un proceso</em> vivo.</h2>
+          <p class="section__lead">Un recorrido en espiral: volvemos a los mismos temas desde una nueva mirada, sin sensación de fracaso.</p>
+        </header>
+        <ol class="steps-method reveal" id="method"></ol>
+
+        <h3 class="principles-title reveal">Nuestros principios</h3>
+        <ul class="principles reveal" id="principles"></ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Servicios</p>
+          <h2>Un camino creativo para <em>cada etapa</em>.</h2>
+          <p class="section__lead">Duración, cupos y aranceles quedan sujetos a confirmación final.</p>
+        </header>
+        <div class="services" id="services"></div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS (se activa solo con testimonios reales) ============ -->
+    <section class="section section--alt" id="testimonios" hidden>
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Testimonios</p>
+          <h2>Lo que dicen <em>quienes ya</em> crearon con nosotras.</h2>
+        </header>
+        <div class="testimonials" id="testimonials"></div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO SOLICITAR ============ -->
+    <section class="section" id="como-empezar">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">¿Cómo solicitar mis servicios?</p>
+          <h2>Cuatro pasos para <em>empezar</em>.</h2>
+        </header>
+        <ol class="journey reveal" id="journey"></ol>
+        <div class="center reveal">
+          <a href="#contacto" class="btn btn--primary btn--lg">Solicitar entrevista</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section section--alt" id="contacto">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2>Dar el primer paso también es <em>un acto creativo</em>.</h2>
+          <p class="section__lead">Cuéntanos qué buscas y encontremos juntos el espacio para ti. No necesitas experiencia artística.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-list__label">Dirección</span>
+              <span>Centro Violeta · José Domingo Cañas #2183, segundo piso<br>Ñuñoa, Santiago</span>
+              <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Jos%C3%A9+Domingo+Ca%C3%B1as+2183+%C3%91o%C3%B1oa+Santiago" target="_blank" rel="noopener">Ver en Google Maps →</a>
+            </li>
+            <li>
+              <span class="contact-list__label">Teléfono / WhatsApp</span>
+              <a href="tel:+56985633009">+56 9 8563 3009</a>
+            </li>
+            <li>
+              <span class="contact-list__label">Correo</span>
+              <a href="mailto:creativa.arteterapia@gmail.com">creativa.arteterapia@gmail.com</a>
+            </li>
+          </ul>
+
+          <div class="ethic-note">
+            <strong>Nota ética:</strong> la arteterapia no reemplaza la atención médica, psicológica o psiquiátrica. Cuando es necesario, trabajamos en coordinación o derivamos.
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <h3 class="form__title">Solicita tu entrevista</h3>
+
+          <div class="field">
+            <label for="fName">Nombre</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Tu nombre">
+            <span class="field__error" data-error-for="fName"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fContact">Correo o WhatsApp</label>
+              <input id="fContact" name="contact" type="text" required placeholder="correo@ejemplo.com o +569…">
+              <span class="field__error" data-error-for="fContact"></span>
+            </div>
+            <div class="field">
+              <label for="fWho">Solicito para</label>
+              <select id="fWho" name="who">
+                <option value="Niño o niña (3 a 12 años)">Niño o niña (3 a 12 años)</option>
+                <option value="Adolescente (13 a 17 años)">Adolescente (13 a 17 años)</option>
+                <option value="Adulto">Adulto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fService">Servicio de interés</label>
+            <select id="fService" name="service">
+              <option value="">Aún no lo tengo claro · quiero orientación</option>
+              <option value="semillas">Semillas · Crear jugando (3 a 6 años)</option>
+              <option value="exploradores">Exploradores (7 a 12 años)</option>
+              <option value="mi-territorio">Mi territorio (13 a 17 años)</option>
+              <option value="volver-a-crear">Volver a crear (adultos, 12 semanas)</option>
+              <option value="individual">Acompañamiento individual (todas las edades)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fMsg">Cuéntanos brevemente <span class="optional">(opcional)</span></label>
+            <textarea id="fMsg" name="message" rows="4" placeholder="Qué te gustaría trabajar, qué te trae hoy…"></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="fConsent" name="consent" required>
+            <span>Acepto que me contacten para coordinar una entrevista. Entiendo que, si es menor de edad, se requiere la participación y autorización de su madre, padre o tutor.</span>
+          </label>
+          <span class="field__error" data-error-for="fConsent"></span>
+
+          <button class="btn btn--primary btn--block" type="submit">Enviar solicitud</button>
+
+          <div class="form__result" id="formResult" hidden>
+            <p><strong>¡Gracias!</strong> Tu solicitud está lista. Envíala por el canal que prefieras y te responderemos en un máximo de 2 días hábiles.</p>
+            <div class="form__result-actions">
+              <a class="btn btn--ghost btn--sm" id="sendWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+              <a class="btn btn--ghost btn--sm" id="sendMail" href="#">Enviar por correo</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col footer__brand">
+        <a href="#inicio" class="brand">
+          <img src="assets/img/logo.png" alt="" width="44" height="44">
+          <span class="brand__text">Creativa<small>arteterapia</small></span>
+        </a>
+        <p>Terapia creativa, arte y bienestar. Crear para conocerte.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Mapa del sitio">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#experiencia">Explora</a></li>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#como-empezar">Cómo empezar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios" data-target="semillas">Semillas · 3 a 6 años</a></li>
+          <li><a href="#servicios" data-target="exploradores">Exploradores · 7 a 12 años</a></li>
+          <li><a href="#servicios" data-target="mi-territorio">Mi territorio · 13 a 17 años</a></li>
+          <li><a href="#servicios" data-target="volver-a-crear">Volver a crear · Adultos</a></li>
+          <li><a href="#servicios" data-target="individual">Acompañamiento individual</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contacto y redes</h4>
+        <ul>
+          <li><a href="tel:+56985633009">+56 9 8563 3009</a></li>
+          <li><a href="mailto:creativa.arteterapia@gmail.com">creativa.arteterapia@gmail.com</a></li>
+          <li>José Domingo Cañas #2183, Ñuñoa</li>
+          <li><a href="https://www.instagram.com/arte.janet" target="_blank" rel="noopener">Instagram · @arte.janet</a></li>
+          <li><a href="https://wa.me/56985633009" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Creativa Arteterapia. Todos los derechos reservados.</p>
+      <p>La arteterapia no reemplaza la atención médica, psicológica o psiquiátrica.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" href="https://wa.me/56985633009?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20arteterapia" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.8a10.8 10.8 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.8 10.8 0 1 1 16 26.8zm5.9-8.1c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.2 2.8 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+    <span>¿Hablamos?</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
