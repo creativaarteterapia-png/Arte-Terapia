@@ -167,21 +167,6 @@
     // { quote: "…", author: "Nombre o iniciales", role: "Taller Volver a crear" }
   ];
 
-  const MOODS = {
-    ruido: {
-      tag: "Ejercicio 1 · Vaciar", title: "Escribe sin parar",
-      text: "Escribe sin parar ni corregir durante 3 minutos. Deja que salgan las palabras tal como llegan, sin ordenarlas."
-    },
-    energia: {
-      tag: "Ejercicio 2 · Presencia", title: "Elige un color y llena una hoja",
-      text: "Con trazos lentos. No hay forma correcta: solo el ritmo de tu mano y el color que elegiste."
-    },
-    explorar: {
-      tag: "Ejercicio 3 · Descubrir", title: "Arma un mini collage",
-      text: "Con tres imágenes que te llamen. Sin pensarlo demasiado: confía en lo que te atrae."
-    }
-  };
-
   /* ---------- Utilidades ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -476,83 +461,6 @@
     });
   }
 
-  /* ---------- Experiencia interactiva: ejercicio de 3 minutos ---------- */
-  function initExperience() {
-    const DURATION = 180;
-    const C = 2 * Math.PI * 52;           // circunferencia del anillo
-    const box = $("#exercise");
-    const bar = $("#timerBar");
-    const text = $("#timerText");
-    const startBtn = $("#exStart");
-    const done = $("#exDone");
-    bar.style.strokeDasharray = C;
-
-    let remaining = DURATION, running = false, last = 0, rafId = null, currentMood = null;
-
-    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.ceil(s % 60)).padStart(2, "0")}`;
-
-    function paint() {
-      text.textContent = fmt(remaining);
-      bar.style.strokeDashoffset = C * (1 - remaining / DURATION);
-    }
-
-    function tick(now) {
-      if (!running) return;
-      remaining -= (now - last) / 1000;
-      last = now;
-      if (remaining <= 0) {
-        remaining = 0; running = false; paint();
-        startBtn.textContent = "¡Lo lograste! ✓";
-        done.hidden = false;
-        return;
-      }
-      paint();
-      rafId = requestAnimationFrame(tick);
-    }
-
-    startBtn.addEventListener("click", () => {
-      if (remaining <= 0) return;
-      running = !running;
-      if (running) {
-        last = performance.now();
-        rafId = requestAnimationFrame(tick);
-        startBtn.textContent = "Pausar";
-      } else {
-        cancelAnimationFrame(rafId);
-        startBtn.textContent = "Continuar";
-      }
-    });
-
-    $("#exReset").addEventListener("click", () => {
-      running = false; cancelAnimationFrame(rafId);
-      remaining = DURATION; paint();
-      startBtn.textContent = "Iniciar 3 minutos";
-      done.hidden = true;
-    });
-
-    $$(".mood").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.mood;
-        const data = MOODS[key];
-        $$(".mood").forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
-        currentMood = key;
-
-        $("#exTag").textContent = data.tag;
-        $("#exTitle").textContent = data.title;
-        $("#exText").textContent = data.text;
-
-        running = false; cancelAnimationFrame(rafId);
-        remaining = DURATION; paint();
-        startBtn.textContent = "Iniciar 3 minutos";
-        done.hidden = true;
-
-        box.hidden = false;
-        box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      });
-    });
-    paint();
-  }
-
   /* ---------- Formulario y preselección de servicio ---------- */
   function selectService(id) {
     const select = $("#fService");
@@ -667,7 +575,6 @@
     initParticles();
     initCursorGlow();
     initCardGlow();
-    initExperience();
     initForm();
     initServiceLinks();
     initReveal();          // después del render para observar también las tarjetas nuevas
