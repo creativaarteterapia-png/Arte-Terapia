@@ -129,11 +129,6 @@
     valores: { label: "Valores", list: ["Favorecer el proceso antes que el producto", "Confidencialidad", "Inclusión", "Juego"] }
   };
 
-  const TEAM = [
-    { initial: "J", name: "Jeannette Rojas Chávez", role: "Artista visual · Docente de arte · Arteterapeuta",
-      text: "Profesional de las Artes Visuales, la Docencia y la Arteterapia, con experiencia en terapia biográfica antroposófica y en procesos creativos." }
-  ];
-
   const METHOD = [
     { num: "01", title: "Sentirse a salvo",
       text: "Un encuadre claro y un ambiente protegido para probar y equivocarse.",
@@ -199,16 +194,6 @@
         <span class="mvv__label">${MVV.valores.label}</span>
         <ul>${MVV.valores.list.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
       </article>`;
-  }
-
-  function renderTeam() {
-    $("#team").innerHTML = TEAM.map((m) => `
-      <article class="member glass reveal">
-        <div class="member__avatar" aria-hidden="true">${esc(m.initial)}</div>
-        <h3>${esc(m.name)}</h3>
-        <span class="member__role">${esc(m.role)}</span>
-        <p>${esc(m.text)}</p>
-      </article>`).join("");
   }
 
   function renderMethod() {
@@ -564,7 +549,6 @@
 
     renderSkills();
     renderMVV();
-    renderTeam();
     renderMethod();
     renderServices();
     renderJourney();
