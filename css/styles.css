@@ -402,7 +402,7 @@ strong { font-weight: 700; }
 .access-card__more { margin-top: auto; font-weight: 700; color: var(--text); }
 
 /* ---------- Qué entrenamos ---------- */
-.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .skill {
   padding: 2rem 1.6rem; text-align: left; transition: transform 0.5s var(--ease), border-color 0.5s;
 }
@@ -704,3 +704,11 @@ strong { font-weight: 700; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Fichas de servicio: aranceles y sesiones ---------- */
+.service__prices { margin: 0.8rem 0; font-size: 0.95rem; }
+.service__prices p { margin: 0.2rem 0; }
+.sessions { margin-top: 0.8rem; }
+.sessions summary { cursor: pointer; color: var(--mist); font-weight: 600; }
+.sessions ol { margin: 0.6rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
+.sessions li { margin-bottom: 0.35rem; }

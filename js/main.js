@@ -19,98 +19,119 @@
       id: "semillas",
       name: "Semillas",
       sub: "Crear jugando",
-      age: "3 a 6 años",
-      format: "Sesión de 45 min con participación familiar",
-      activities: "Juego imaginario, cuentos actuados, baile y estatuas, collage táctil.",
+      age: "4 a 7 años",
       quote: "Jugar, imaginar y moverse para empezar a nombrar lo que se siente.",
-      axes: {
-        "Atención": "Ciclos breves y espera de turnos.",
-        "Creatividad": "Juego simbólico y exploración sensorial.",
-        "Voluntad": "Autorregulación co-regulada y lenguaje emocional."
-      }
+      group: "Exclusivo con adulto acompañante (bloques de 30 a 35 min)",
+      duration: "30 a 45 minutos por sesión",
+      sessionsCount: 6,
+      modality: "Domicilio como primera opción",
+      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      sessions: [
+        ["Pintar y esperar", "Practicar la espera y la inhibición de impulsos mediante la interacción con los colores."],
+        ["Mis emociones tienen color", "Nombrar emociones y asociarlas a colores y gestos."],
+        ["Imaginar con un plan", "Planificar un juego antes de empezar y sostenerlo."],
+        ["Mi cuento", "Ordenar una secuencia y recordarla."],
+        ["Las manos y la materia", "Explorar y modelar (barro, cera o plastilina)."],
+        ["Pintura compartida y cierre", "Pintar juntos una atmósfera de cuento (acuarela, hoja grande)."]
+      ]
     },
     {
       id: "exploradores",
       name: "Exploradores",
       sub: "Jugar, pensar y crear",
-      age: "7 a 12 años",
-      format: "Individual · 60 min",
-      activities: "Teatro, ritmo y música, juegos de estrategia, proyectos plásticos.",
+      age: "7 a 14 años",
       quote: "Retos creativos para concentrarse, planear y probar nuevas soluciones.",
-      axes: {
-        "Atención": "Foco sostenido y memoria de trabajo.",
-        "Creatividad": "Flexibilidad cognitiva y ensayo de soluciones.",
-        "Voluntad": "Planificación paso a paso y tolerancia a la frustración."
-      }
+      group: "Grupo pequeño o individual",
+      duration: "60 minutos",
+      sessionsCount: 6,
+      modality: "Cualquiera; domicilio si el niño se cansa frente a pantalla",
+      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      sessions: [
+        ["Ritmo y atención", "Mantener la atención y coordinar cuerpo y música."],
+        ["Mis emociones en movimiento", "Reconocer emociones y cambiar de estrategia al regularlas."],
+        ["Planificar y resolver", "Dividir un proyecto en pasos y ajustar el plan."],
+        ["Crear juntos", "Colaborar, negociar y respetar ideas ajenas."],
+        ["Caminar la forma", "Recorrer líneas con el cuerpo y dibujarlas (bloques de cera o ceras)."],
+        ["Encuadernar y cerrar", "Encuadernar carpeta para guardar las obras. Cierre de proceso."]
+      ]
     },
     {
-      id: "mi-territorio",
-      name: "Mi territorio",
+      id: "descubridores",
+      name: "Descubridores",
       sub: "Tu espacio, sin juicio",
-      age: "13 a 17 años",
-      format: "Individual o grupal · 75 min",
-      activities: "Diario visual, fotografía, música, escena y diseño de metas propias.",
+      age: "14 a 21 años",
       quote: "Un lugar sin notas ni juicios para explorar quién eres.",
-      axes: {
-        "Atención": "Conciencia interoceptiva y gestión del estrés.",
-        "Creatividad": "Expresión de identidad y metáfora visual.",
-        "Voluntad": "Autonomía, elección propia y autoevaluación sin juicio."
-      }
+      group: "Grupal o individual",
+      duration: "60 minutos",
+      sessionsCount: 6,
+      modality: "Online para grupos; domicilio para procesos individuales",
+      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      sessions: [
+        ["Reconocimiento emocional", "Identificar y expresar emociones y sensaciones."],
+        ["Identidad y autoconocimiento", "Reconocer intereses, fortalezas y valores."],
+        ["Vínculos y pertenencia", "Comunicarse y cooperar respetando la diversidad."],
+        ["Cuerpo y autorregulación", "Reconocer la activación del cuerpo y ensayar estrategias."],
+        ["Narrativa y proyección", "Construir sentido y plantear una meta propia."],
+        ["Encuadernar y cerrar", "Encuadernar carpeta con las obras y cierre de proceso."]
+      ]
     },
     {
       id: "volver-a-crear",
       name: "Volver a crear",
-      sub: "Septenio · ciclo de 12 semanas",
-      age: "Adultos",
-      format: "1 encuentro semanal de 2 h",
-      activities: "Escritura libre matutina, salida creativa semanal, taller multidisciplinar.",
-      quote: "Doce semanas para escuchar tu voz interior y recuperar el gusto de crear.",
-      axes: {
-        "Atención": "Desaceleración y presencia plena.",
-        "Creatividad": "Desbloqueo del perfeccionismo y placer no utilitario.",
-        "Voluntad": "Constancia, autoconfianza creativa y autocuidado."
-      }
+      sub: "Desarrollo anímico y espiritual",
+      age: "21 años en adelante",
+      quote: "Seis semanas para escuchar tu voz interior y recuperar el gusto de crear.",
+      group: "Individual",
+      duration: "90 minutos",
+      sessionsCount: 6,
+      modality: "Online y domicilio, para quien lo prefiera",
+      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      sessions: [
+        ["Seguridad e identidad", "Instalar el hábito reduciendo la autocrítica y reconociendo gustos y valores propios."],
+        ["Poder e integridad", "Identificar bloqueos creativos y alinear acciones con los valores personales."],
+        ["Posibilidad y abundancia", "Explorar nuevas alternativas, reconocer recursos disponibles y aprender a recibir."],
+        ["Conexión y fortaleza", "Desarrollar pertenencia en el proceso creativo y sostenerlo ante las dificultades."],
+        ["Compasión y autoprotección", "Cultivar la autocompasión ante los errores y resguardar el tiempo y espacio creativo."],
+        ["Autonomía y fe", "Tomar decisiones creativas con independencia, integrando el camino recorrido."]
+      ]
     },
     {
       id: "individual",
       name: "Acompañamiento individual",
       sub: "Un proceso a tu medida",
       age: "Todas las edades",
-      format: "Sesión de 60 min",
-      activities: "Disciplinas artísticas combinadas según tus objetivos terapéuticos.",
       quote: "Un proceso a tu medida, con acompañamiento cercano.",
-      axes: {
-        "Atención": "Calibrada a los objetivos acordados.",
-        "Creatividad": "Calibrada a los objetivos acordados.",
-        "Voluntad": "Calibrada a los objetivos acordados."
-      }
+      prices: null
     }
   ];
 
   const SKILLS = [
-    { title: "Expresión emocional", text: "Nombrar lo que sientes a través del color, el gesto o la palabra.",
+    { title: "Reconocimiento emocional y autorregulación",
+      text: "Explorar estados emocionales y regularlos a través de la pintura, el modelado, el dibujo, el movimiento y la escritura.",
       icon: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>' },
-    { title: "Autoconocimiento", text: "Mirar hacia dentro con curiosidad y sin juicio, paso a paso.",
+    { title: "Identidad y autoconocimiento",
+      text: "Responder con calma preguntas como ¿qué siento?, ¿qué me diferencia? o ¿qué quiero construir?",
       icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>' },
-    { title: "Atención y memoria de trabajo", text: "Sostener el foco y recordar instrucciones mientras creas.",
+    { title: "Seguridad psicológica y pertenencia",
+      text: "Sentirse escuchado, colaborar sin competir y compartir las propias producciones con confianza.",
+      icon: '<circle cx="9" cy="9" r="3.5"/><circle cx="16" cy="10" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M14.5 19c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/>' },
+    { title: "Funciones cognitivas superiores",
+      text: "Atención sostenida, memoria de trabajo, flexibilidad, planificación y resolución de problemas.",
       icon: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>' },
-    { title: "Flexibilidad y control de impulsos", text: "Cambiar de idea, esperar el turno y regular la reacción.",
-      icon: '<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 16c3-3 6 3 9 0s6 3 9 0"/>' }
+    { title: "Bienestar, creatividad y sentido de logro",
+      text: "Explorar sin miedo a equivocarse y reconocer tus propios avances, más allá del rendimiento.",
+      icon: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>' }
   ];
 
   const MVV = {
-    mision: { label: "Misión", text: "Acompañar el bienestar y el autoconocimiento mediante la creación artística." },
+    mision: { label: "Misión", text: "Practicar el bienestar y el autoconocimiento mediante la creación artística." },
     vision: { label: "Visión", text: "Ser un espacio de referencia donde crear sea una forma cotidiana de cuidarse." },
-    valores: { label: "Valores", list: ["Proceso antes que producto", "Respeto sin juicio", "Confidencialidad", "Inclusión", "Juego"] }
+    valores: { label: "Valores", list: ["Favorecer el proceso antes que el producto", "Confidencialidad", "Inclusión", "Juego"] }
   };
 
   const TEAM = [
     { initial: "J", name: "Jeannette Rojas Chávez", role: "Artista visual · Docente de arte · Arteterapeuta",
-      text: "Fundadora. Guía los procesos creativos desde la mirada del arte y la arteterapia." },
-    { initial: "M", name: "Macarena Jara Román", role: "Terapeuta · Biomagnetismo y microbioenergética",
-      text: "Acompaña el bienestar integral desde terapias complementarias." },
-    { initial: "L", name: "Lenya Sobarzo", role: "Bailarina · Profesora de danza, yoga y reiki",
-      text: "Lleva el movimiento, el cuerpo y la respiración como puertas a la expresión." }
+      text: "Profesional de las Artes Visuales, la Docencia y la Arteterapia, con experiencia en terapia biográfica antroposófica y en procesos creativos." }
   ];
 
   const METHOD = [
@@ -227,14 +248,19 @@
           <h3 class="service__name">${esc(s.name)}</h3>
           <span class="service__age">${esc(s.age)}</span>
         </div>
-        <span class="service__sub">${esc(s.sub)}</span>
+        ${s.sub ? `<span class="service__sub">${esc(s.sub)}</span>` : ""}
         <blockquote class="service__quote">«${esc(s.quote)}»</blockquote>
-        <p class="service__meta"><strong>Formato:</strong> ${esc(s.format)}</p>
-        <p class="service__meta"><strong>Actividades:</strong> ${esc(s.activities)}</p>
-        <div class="axes">
-          ${Object.entries(s.axes).map(([k, v]) => `
-            <div class="axis"><span class="axis__name">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}
-        </div>
+        ${s.group ? `<p class="service__meta"><strong>Formato:</strong> ${esc(s.group)}${s.duration ? " · " + esc(s.duration) : ""}</p>` : ""}
+        ${s.sessionsCount ? `<p class="service__meta"><strong>Sesiones:</strong> ${s.sessionsCount}</p>` : ""}
+        ${s.modality ? `<p class="service__meta"><strong>Modalidad:</strong> ${esc(s.modality)}</p>` : ""}
+        ${s.prices
+          ? `<div class="service__prices"><p><strong>Online:</strong> ${esc(s.prices.online)}</p><p><strong>A domicilio:</strong> ${esc(s.prices.home)}</p></div>`
+          : `<p class="service__meta"><strong>Aranceles:</strong> a confirmar</p>`}
+        ${s.sessions ? `
+          <details class="sessions">
+            <summary>Ver las ${s.sessions.length} sesiones</summary>
+            <ol>${s.sessions.map(([t, o]) => `<li><strong>${esc(t)}.</strong> ${esc(o)}</li>`).join("")}</ol>
+          </details>` : ""}
         <button class="btn btn--primary btn--sm service__cta" type="button" data-service="${s.id}">Quiero este espacio</button>
       </article>`).join("");
   }
