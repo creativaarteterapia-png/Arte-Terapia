@@ -712,3 +712,16 @@ strong { font-weight: 700; }
 .sessions summary { cursor: pointer; color: var(--mist); font-weight: 600; }
 .sessions ol { margin: 0.6rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
 .sessions li { margin-bottom: 0.35rem; }
+
+/* Cita de definición debajo de la imagen y el texto de "Quiénes somos" */
+.about__definition { margin: -2.5rem 0 4rem; }
+
+
+/* Datos de la profesional sobre la foto de "Quiénes somos" */
+.about__figure figcaption.about__caption {
+  left: 16px; right: 16px; bottom: 16px; padding: 1.1rem 1.3rem; border-radius: 18px;
+  background: rgba(10,15,20,.78); color: var(--text); font-size: 1rem;
+}
+.about__caption strong { display: block; font-family: var(--f-head); font-size: 1.3rem; font-weight: 500; margin-bottom: 0.2rem; }
+.about__caption-role { display: block; color: var(--sage); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+.about__caption-bio { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
