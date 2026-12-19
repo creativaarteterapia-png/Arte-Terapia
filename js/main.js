@@ -1,31 +1,31 @@
 /* =========================================================
-   Creativa Arteterapia · Interacción y contenido dinámico
+   Creativa arteterapia · Interacción y contenido
    ========================================================= */
 
 (() => {
   "use strict";
 
-  /* ---------- Datos del sitio (editar aquí, la web se regenera sola) ---------- */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const CONTACT = {
-    phone: "+56985633009",              // WhatsApp / teléfono
-    waNumber: "56985633009",
-    email: "creativa.arteterapia@gmail.com",
-    instagram: "https://www.instagram.com/arte.janet"
+  /* ---------- Datos (editar aquí) ---------- */
+
+  const CONTACT = { waNumber: "56985633009", email: "creativa.arteterapia@gmail.com" };
+
+  const PRICE_TALLER = {
+    online: "$120.000",
+    home: "$160.000",
+    onlineSession: "$20.000 por sesión",
+    homeSession: "$25.000 por sesión"
   };
 
   const SERVICES = [
     {
-      id: "semillas",
-      name: "Semillas",
-      sub: "Crear jugando",
-      age: "4 a 7 años",
-      quote: "Jugar, imaginar y moverse para empezar a nombrar lo que se siente.",
-      group: "Exclusivo con adulto acompañante (bloques de 30 a 35 min)",
-      duration: "30 a 45 minutos por sesión",
-      sessionsCount: 6,
-      modality: "Domicilio como primera opción",
-      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      id: "semillas", name: "Semillas", quote: "Jugar, imaginar y moverse para empezar a nombrar lo que se siente.",
+      age: "4 a 7 años", format: "Exclusivo con adulto acompañante · bloques de 30 a 35 min",
+      duration: "30 a 45 minutos por sesión", modality: "Domicilio como primera opción", priced: true,
       sessions: [
         ["Pintar y esperar", "Practicar la espera y la inhibición de impulsos mediante la interacción con los colores."],
         ["Mis emociones tienen color", "Nombrar emociones y asociarlas a colores y gestos."],
@@ -36,16 +36,9 @@
       ]
     },
     {
-      id: "exploradores",
-      name: "Exploradores",
-      sub: "Jugar, pensar y crear",
-      age: "7 a 14 años",
-      quote: "Retos creativos para concentrarse, planear y probar nuevas soluciones.",
-      group: "Grupo pequeño o individual",
-      duration: "60 minutos",
-      sessionsCount: 6,
-      modality: "Cualquiera; domicilio si el niño se cansa frente a pantalla",
-      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      id: "exploradores", name: "Exploradores", quote: "Retos creativos para concentrarse, planear y probar nuevas soluciones.",
+      age: "7 a 14 años", format: "Grupo pequeño o individual · 60 minutos",
+      duration: "60 minutos", modality: "Cualquiera; domicilio si el niño se cansa frente a pantalla", priced: true,
       sessions: [
         ["Ritmo y atención", "Mantener la atención y coordinar cuerpo y música."],
         ["Mis emociones en movimiento", "Reconocer emociones y cambiar de estrategia al regularlas."],
@@ -56,16 +49,9 @@
       ]
     },
     {
-      id: "descubridores",
-      name: "Descubridores",
-      sub: "Tu espacio, sin juicio",
-      age: "14 a 21 años",
-      quote: "Un lugar sin notas ni juicios para explorar quién eres.",
-      group: "Grupal o individual",
-      duration: "60 minutos",
-      sessionsCount: 6,
-      modality: "Online para grupos; domicilio para procesos individuales",
-      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      id: "descubridores", name: "Descubridores", quote: "Un lugar sin notas ni juicios para explorar quién eres.",
+      age: "14 a 21 años", format: "Grupal o individual · 60 minutos",
+      duration: "60 minutos", modality: "Online para grupos; domicilio para procesos individuales", priced: true,
       sessions: [
         ["Reconocimiento emocional", "Identificar y expresar emociones y sensaciones."],
         ["Identidad y autoconocimiento", "Reconocer intereses, fortalezas y valores."],
@@ -76,16 +62,9 @@
       ]
     },
     {
-      id: "volver-a-crear",
-      name: "Volver a crear",
-      sub: "Desarrollo anímico y espiritual",
-      age: "21 años en adelante",
-      quote: "Seis semanas para escuchar tu voz interior y recuperar el gusto de crear.",
-      group: "Individual",
-      duration: "90 minutos",
-      sessionsCount: 6,
-      modality: "Online y domicilio, para quien lo prefiera",
-      prices: { online: "$120.000 taller de 6 sesiones · $20.000 por sesión", home: "$160.000 taller de 6 sesiones · $25.000 por sesión" },
+      id: "volver-a-crear", name: "Volver a crear", quote: "Seis semanas para escuchar tu voz interior y recuperar el gusto de crear.",
+      age: "21 años en adelante", format: "Individual · 90 minutos",
+      duration: "90 minutos", modality: "Online y domicilio, para quien lo prefiera", priced: true,
       sessions: [
         ["Seguridad e identidad", "Instalar el hábito reduciendo la autocrítica y reconociendo gustos y valores propios."],
         ["Poder e integridad", "Identificar bloqueos creativos y alinear acciones con los valores personales."],
@@ -96,47 +75,20 @@
       ]
     },
     {
-      id: "individual",
-      name: "Acompañamiento individual",
-      sub: "Un proceso a tu medida",
-      age: "Todas las edades",
-      quote: "Un proceso a tu medida, con acompañamiento cercano.",
-      prices: null
+      id: "individual", name: "Acompañamiento individual", quote: "Un proceso a tu medida, con acompañamiento cercano.",
+      age: "Todas las edades", format: "Sesión individual a medida de tus objetivos",
+      duration: "", modality: "A convenir", priced: false, sessions: null
     }
   ];
 
-  const SKILLS = [
-    { title: "Reconocimiento emocional y autorregulación",
-      text: "Explorar estados emocionales y regularlos a través de la pintura, el modelado, el dibujo, el movimiento y la escritura.",
-      icon: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>' },
-    { title: "Identidad y autoconocimiento",
-      text: "Responder con calma preguntas como ¿qué siento?, ¿qué me diferencia? o ¿qué quiero construir?",
-      icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>' },
-    { title: "Seguridad psicológica y pertenencia",
-      text: "Sentirse escuchado, colaborar sin competir y compartir las propias producciones con confianza.",
-      icon: '<circle cx="9" cy="9" r="3.5"/><circle cx="16" cy="10" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M14.5 19c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/>' },
-    { title: "Funciones cognitivas superiores",
-      text: "Atención sostenida, memoria de trabajo, flexibilidad, planificación y resolución de problemas.",
-      icon: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>' },
-    { title: "Bienestar, creatividad y sentido de logro",
-      text: "Explorar sin miedo a equivocarse y reconocer tus propios avances, más allá del rendimiento.",
-      icon: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>' }
-  ];
-
-  const MVV = {
-    mision: { label: "Misión", text: "Practicar el bienestar y el autoconocimiento mediante la creación artística." },
-    vision: { label: "Visión", text: "Ser un espacio de referencia donde crear sea una forma cotidiana de cuidarse." },
-    valores: { label: "Valores", list: ["Favorecer el proceso antes que el producto", "Confidencialidad", "Inclusión", "Juego"] }
-  };
-
   const METHOD = [
-    { num: "01", title: "Sentirse a salvo",
+    { title: "Sentirse a salvo",
       text: "Un encuadre claro y un ambiente protegido para probar y equivocarse.",
       basis: "Neurocepción de seguridad (Porges, 2011): reduce la hipervigilancia y libera recursos para explorar." },
-    { num: "02", title: "Explorar creando",
+    { title: "Explorar creando",
       text: "Propuestas artísticas y juegos adaptados a cada edad, que desafían la memoria de trabajo, el control inhibitorio y la flexibilidad cognitiva.",
       basis: "Andamiaje de funciones ejecutivas en la zona de desarrollo próximo, con estímulos multisensoriales y alternancia entre juego libre y consigna (Diamond & Ling, 2016)." },
-    { num: "03", title: "Reflexionar y llevarlo a la vida",
+    { title: "Reflexionar y llevarlo a la vida",
       text: "Conversar sobre lo vivido, reconocer cambios y elegir un pequeño paso.",
       basis: "Mentalización, integración narrativa y consolidación de la agencia personal mediante metas acotadas." }
   ];
@@ -150,56 +102,73 @@
   ];
 
   const JOURNEY = [
-    { title: "Contacto por formulario", text: "Cuéntanos qué buscas desde la sección de contacto." },
-    { title: "Correo o WhatsApp", text: "Te respondemos en un máximo de 2 días hábiles." },
-    { title: "Primera entrevista", text: "Conocemos tu motivo y tus objetivos. En menores, con madre, padre o tutor." },
-    { title: "Inicio del proceso", text: "Comenzamos con un plan, horario y valores acordados." }
+    { title: "Escribes", text: "Cuéntanos qué buscas desde el formulario de contacto." },
+    { title: "Respondemos", text: "Te escribimos en un máximo de 2 días hábiles, por correo o WhatsApp." },
+    { title: "Conversamos", text: "Una primera entrevista para conocer tu motivo y tus objetivos. En menores, con madre, padre o tutor." },
+    { title: "Empezamos", text: "Comenzamos con un plan, horario y valores acordados." }
   ];
 
-  /* Testimonios: se muestran SOLO cuando existan testimonios reales y autorizados por escrito.
-     Mientras la lista esté vacía, la sección permanece oculta. */
-  const TESTIMONIALS = [
-    // { quote: "…", author: "Nombre o iniciales", role: "Taller Volver a crear" }
-  ];
+  /* ---------- Render ---------- */
 
-  /* ---------- Utilidades ---------- */
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function renderServices() {
+    $("#services").innerHTML = SERVICES.map((s) => {
+      const prices = s.priced
+        ? `<span class="svc__cell"><small>Online</small><strong>${PRICE_TALLER.online}</strong></span>
+           <span class="svc__cell"><small>A domicilio</small><strong>${PRICE_TALLER.home}</strong></span>`
+        : `<span class="svc__cell"><small>Online</small><strong>A confirmar</strong></span>
+           <span class="svc__cell"><small>A domicilio</small><strong>A confirmar</strong></span>`;
 
-  /* ---------- Render de contenido ---------- */
-  function renderSkills() {
-    $("#skills").innerHTML = SKILLS.map((s) => `
-      <article class="skill glass reveal">
-        <div class="skill__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">${s.icon}</svg>
+      const sessions = s.sessions
+        ? `<div>
+             <h4>Las ${s.sessions.length} sesiones</h4>
+             <ol>${s.sessions.map(([t, o]) => `<li><div><strong>${esc(t)}</strong><span>${esc(o)}</span></div></li>`).join("")}</ol>
+           </div>`
+        : `<div>
+             <h4>Cómo funciona</h4>
+             <p>Un acompañamiento individual, con objetivos acordados en la primera entrevista. Los aranceles se confirman en esa conversación.</p>
+           </div>`;
+
+      const priceBlock = s.priced
+        ? `<div class="svc__prices">
+             <p><strong>Taller de 6 sesiones:</strong> online ${PRICE_TALLER.online} · a domicilio ${PRICE_TALLER.home}</p>
+             <p>Por sesión suelta: online ${PRICE_TALLER.onlineSession.replace(" por sesión", "")} · a domicilio ${PRICE_TALLER.homeSession.replace(" por sesión", "")}</p>
+           </div>`
+        : "";
+
+      return `
+      <article class="svc" id="${s.id}">
+        <button class="svc__row" type="button" aria-expanded="false" aria-controls="${s.id}-panel">
+          <span class="svc__cell">
+            <span class="svc__name">${esc(s.name)}</span>
+            <span class="svc__quote">${esc(s.quote)}</span>
+          </span>
+          <span class="svc__cell"><small>Edad</small><strong>${esc(s.age)}</strong></span>
+          ${prices}
+          <span class="svc__toggle" aria-hidden="true">+</span>
+        </button>
+
+        <div class="svc__panel" id="${s.id}-panel" inert>
+          <div>
+            <div class="svc__detail">
+              <div>
+                <h4>Detalles</h4>
+                <p class="svc__meta"><strong>Formato:</strong> ${esc(s.format)}</p>
+                ${s.duration ? `<p class="svc__meta"><strong>Duración:</strong> ${esc(s.duration)}</p>` : ""}
+                <p class="svc__meta"><strong>Modalidad:</strong> ${esc(s.modality)}</p>
+                ${priceBlock}
+                <p class="svc__cta"><a class="btn btn--red btn--sm" href="#contacto" data-service="${s.id}">Quiero este espacio</a></p>
+              </div>
+              ${sessions}
+            </div>
+          </div>
         </div>
-        <h3>${esc(s.title)}</h3>
-        <p>${esc(s.text)}</p>
-      </article>`).join("");
-  }
-
-  function renderMVV() {
-    $("#mvv").innerHTML = `
-      <article class="mvv__card glass reveal">
-        <span class="mvv__label">${MVV.mision.label}</span>
-        <p>${esc(MVV.mision.text)}</p>
-      </article>
-      <article class="mvv__card glass reveal">
-        <span class="mvv__label">${MVV.vision.label}</span>
-        <p>${esc(MVV.vision.text)}</p>
-      </article>
-      <article class="mvv__card glass reveal">
-        <span class="mvv__label">${MVV.valores.label}</span>
-        <ul>${MVV.valores.list.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
       </article>`;
+    }).join("");
   }
 
   function renderMethod() {
     $("#method").innerHTML = METHOD.map((m) => `
-      <li class="step-m glass reveal">
-        <span class="step-m__num">${m.num}</span>
+      <li>
         <h3>${esc(m.title)}</h3>
         <p>${esc(m.text)}</p>
         <details>
@@ -208,59 +177,46 @@
         </details>
       </li>`).join("");
     $("#principles").innerHTML = PRINCIPLES.map((p) => `
-      <li class="reveal">${esc(p.title)}<small>${esc(p.text)}</small></li>`).join("");
-  }
-
-  function renderServices() {
-    $("#services").innerHTML = SERVICES.map((s) => `
-      <article class="service glass reveal" id="${s.id}">
-        <div class="service__head">
-          <h3 class="service__name">${esc(s.name)}</h3>
-          <span class="service__age">${esc(s.age)}</span>
-        </div>
-        ${s.sub ? `<span class="service__sub">${esc(s.sub)}</span>` : ""}
-        <blockquote class="service__quote">«${esc(s.quote)}»</blockquote>
-        ${s.group ? `<p class="service__meta"><strong>Formato:</strong> ${esc(s.group)}${s.duration ? " · " + esc(s.duration) : ""}</p>` : ""}
-        ${s.sessionsCount ? `<p class="service__meta"><strong>Sesiones:</strong> ${s.sessionsCount}</p>` : ""}
-        ${s.modality ? `<p class="service__meta"><strong>Modalidad:</strong> ${esc(s.modality)}</p>` : ""}
-        ${s.prices
-          ? `<div class="service__prices"><p><strong>Online:</strong> ${esc(s.prices.online)}</p><p><strong>A domicilio:</strong> ${esc(s.prices.home)}</p></div>`
-          : `<p class="service__meta"><strong>Aranceles:</strong> a confirmar</p>`}
-        ${s.sessions ? `
-          <details class="sessions">
-            <summary>Ver las ${s.sessions.length} sesiones</summary>
-            <ol>${s.sessions.map(([t, o]) => `<li><strong>${esc(t)}.</strong> ${esc(o)}</li>`).join("")}</ol>
-          </details>` : ""}
-        <button class="btn btn--primary btn--sm service__cta" type="button" data-service="${s.id}">Quiero este espacio</button>
-      </article>`).join("");
+      <li>${esc(p.title)}<small>${esc(p.text)}</small></li>`).join("");
   }
 
   function renderJourney() {
-    $("#journey").innerHTML = JOURNEY.map((j, i) => `
-      <li class="reveal">
-        <div class="journey__dot">${i + 1}</div>
+    $("#journey").innerHTML = JOURNEY.map((j) => `
+      <li>
         <h3>${esc(j.title)}</h3>
         <p>${esc(j.text)}</p>
       </li>`).join("");
   }
 
-  function renderTestimonials() {
-    if (!TESTIMONIALS.length) return;               // sin testimonios reales: sección oculta
-    $("#testimonios").hidden = false;
-    $("#testimonials").innerHTML = TESTIMONIALS.map((t) => `
-      <figure class="testimonial glass reveal">
-        <p>«${esc(t.quote)}»</p>
-        <cite>${esc(t.author)}${t.role ? " · " + esc(t.role) : ""}</cite>
-      </figure>`).join("");
+  /* ---------- Catálogo: abrir y cerrar cada servicio ---------- */
+
+  function initCatalog() {
+    $("#services").addEventListener("click", (e) => {
+      const row = e.target.closest(".svc__row");
+      if (!row) return;
+      const card = row.closest(".svc");
+      const open = !card.classList.contains("is-open");
+      card.classList.toggle("is-open", open);
+      row.setAttribute("aria-expanded", String(open));
+      $(".svc__panel", card).inert = !open;
+    });
+
+    // Preselecciona el servicio en el formulario al usar "Quiero este espacio"
+    $("#services").addEventListener("click", (e) => {
+      const link = e.target.closest("[data-service]");
+      if (!link) return;
+      $("#fService").value = link.dataset.service;
+    });
   }
 
-  /* ---------- Navbar ---------- */
+  /* ---------- Navegación ---------- */
+
   function initNav() {
     const nav = $("#nav");
     const burger = $("#burger");
     const menu = $("#menu");
 
-    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -272,198 +228,65 @@
     burger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
     menu.addEventListener("click", (e) => { if (e.target.matches("a")) setOpen(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-
-    // Enlace activo según la sección visible
-    const links = $$(".nav__link");
-    const sections = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach((s) => spy.observe(s));
   }
 
-  /* ---------- Revelado al hacer scroll ---------- */
-  function initReveal() {
-    const items = $$(".reveal");
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("is-in");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    items.forEach((el) => io.observe(el));
-  }
+  /* ---------- Inicio: la pintura sigue el cursor ---------- */
 
-  /* ---------- Carrusel del hero ---------- */
-  function initCarousel() {
-    const slides = $$(".slide");
-    const dotsWrap = $("#dots");
-    const INTERVAL = 7000;
-    let index = 0;
-    let timer = null;
-    let paused = false;
+  function initPaint() {
+    const hero = $("#inicio");
+    const canvas = $("#paint");
+    if (!canvas || reduceMotion) return;
 
-    dotsWrap.style.setProperty("--dur", INTERVAL / 1000 + "s");
-    dotsWrap.innerHTML = slides.map((_, i) => `
-      <button class="dot" type="button" role="tab" aria-label="Diapositiva ${i + 1}" aria-selected="false"></button>`).join("");
-    const dots = $$(".dot", dotsWrap);
-
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      slides.forEach((s, n) => {
-        const active = n === index;
-        s.classList.toggle("is-active", active);
-        s.setAttribute("aria-hidden", String(!active));
-      });
-      dots.forEach((d, n) => {
-        const active = n === index;
-        d.classList.toggle("is-active", active);
-        d.setAttribute("aria-selected", String(active));
-        d.classList.remove("is-active");
-        void d.offsetWidth;                 // reinicia la animación de progreso
-        d.classList.toggle("is-active", active);
-      });
-    }
-
-    function start() {
-      clearInterval(timer);
-      if (reduceMotion || paused) return;
-      timer = setInterval(() => go(index + 1), INTERVAL);
-    }
-
-    dots.forEach((d, i) => d.addEventListener("click", () => { go(i); start(); }));
-
-    const carousel = $("#carousel");
-    carousel.addEventListener("mouseenter", () => { paused = true; clearInterval(timer); });
-    carousel.addEventListener("mouseleave", () => { paused = false; start(); });
-
-    go(0);
-    start();
-  }
-
-  /* ---------- Partículas "constelación" del hero ---------- */
-  function initParticles() {
-    const canvas = $("#particles");
-    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const hero = canvas.parentElement;
-    const COLORS = ["159,180,216", "143,191,154", "240,162,130"];
-    let w, h, dpr, pts = [], raf = null, visible = true;
-    const mouse = { x: -9999, y: -9999 };
+    const PIGMENTS = ["#2a3bff", "#ff4f1f", "#ffc61a"];
+    let pigment = 0;
+    let w = 0, h = 0, last = null;
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = hero.clientWidth; h = hero.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(95, Math.floor((w * h) / 16000));
-      pts = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.6 + 0.4,
-        c: COLORS[Math.floor(Math.random() * COLORS.length)]
-      }));
     }
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 22000) { p.x += dx * 0.012; p.y += dy * 0.012; }   // se aparta suavemente del cursor
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${a.c},0.85)`; ctx.fill();
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j];
-          const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-          if (d < 130) {
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(159,180,216,${(1 - d / 130) * 0.22})`;
-            ctx.lineWidth = 0.7; ctx.stroke();
-          }
-        }
-      }
-      raf = requestAnimationFrame(frame);
-    }
-
-    function loop() { if (!raf && visible && !reduceMotion) raf = requestAnimationFrame(frame); }
+    resize();
+    window.addEventListener("resize", resize);
 
     hero.addEventListener("pointermove", (e) => {
       const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+      const p = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (last) {
+        const speed = Math.hypot(p.x - last.x, p.y - last.y);
+        ctx.strokeStyle = PIGMENTS[pigment];
+        ctx.lineCap = "round";
+        ctx.lineWidth = Math.min(40, Math.max(6, speed * 0.8));
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      last = p;
     });
-    hero.addEventListener("pointerleave", () => { mouse.x = -9999; mouse.y = -9999; });
+    hero.addEventListener("pointerleave", () => { last = null; });
+    hero.addEventListener("pointerdown", () => { pigment = (pigment + 1) % PIGMENTS.length; });
 
-    window.addEventListener("resize", () => { resize(); if (reduceMotion) frame_static(); });
-
-    // Solo anima mientras el hero es visible (ahorra batería)
-    new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting;
-      if (visible) loop(); else { cancelAnimationFrame(raf); raf = null; }
-    }).observe(hero);
-
-    function frame_static() { ctx.clearRect(0, 0, w, h); pts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${p.c},0.6)`; ctx.fill(); }); }
-
-    resize();
-    if (reduceMotion) frame_static(); else loop();
-  }
-
-  /* ---------- Cursor glow (desktop) ---------- */
-  function initCursorGlow() {
-    const glow = $(".cursor-glow");
-    if (!glow || reduceMotion || matchMedia("(hover: none)").matches) return;
-    let x = 0, y = 0, cx = 0, cy = 0;
-    window.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
-    (function follow() {
-      cx += (x - cx) * 0.12; cy += (y - cy) * 0.12;
-      glow.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(follow);
+    // La pintura se desvanece poco a poco, para que el lienzo siempre quede limpio
+    (function fade() {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 0.02;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(fade);
     })();
   }
 
-  /* ---------- Brillo que sigue el cursor en las tarjetas de servicio ---------- */
-  function initCardGlow() {
-    $("#services").addEventListener("pointermove", (e) => {
-      const card = e.target.closest(".service");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  }
-
-  /* ---------- Formulario y preselección de servicio ---------- */
-  function selectService(id) {
-    const select = $("#fService");
-    select.value = id || "";
-  }
+  /* ---------- Formulario ---------- */
 
   function initForm() {
     const form = $("#contactForm");
     const result = $("#formResult");
-
-    // Botones "Quiero este espacio" → preselecciona el servicio y lleva al formulario
-    $("#services").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-service]");
-      if (!btn) return;
-      selectService(btn.dataset.service);
-      $("#contacto").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-      setTimeout(() => $("#fName").focus({ preventScroll: true }), 600);
-    });
 
     const setError = (id, msg) => {
       const el = $("#" + id);
@@ -506,20 +329,19 @@
         `Nombre: ${data.get("name").trim()}`,
         `Contacto: ${data.get("contact").trim()}`,
         `Solicito para: ${data.get("who")}`,
-        `Servicio de interés: ${serviceLabel}`
+        `Taller de interés: ${serviceLabel}`
       ];
       const msg = data.get("message").trim();
       if (msg) lines.push(`Mensaje: ${msg}`);
       const text = lines.join("\n");
 
       $("#sendWa").href = `https://wa.me/${CONTACT.waNumber}?text=${encodeURIComponent(text)}`;
-      $("#sendMail").href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Solicitud de entrevista · Creativa Arteterapia")}&body=${encodeURIComponent(text)}`;
+      $("#sendMail").href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Solicitud de entrevista · Creativa arteterapia")}&body=${encodeURIComponent(text)}`;
 
       result.hidden = false;
       result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     });
 
-    // Limpia el error al corregir
     form.addEventListener("input", (e) => {
       const id = e.target.id;
       if (validators[id]) setError(id, validators[id](e.target.value ?? "", e.target));
@@ -530,37 +352,18 @@
     });
   }
 
-  /* ---------- Enlaces con destino a un servicio concreto ---------- */
-  function initServiceLinks() {
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest("a[data-target]");
-      if (!a) return;
-      const target = document.getElementById(a.dataset.target);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      target.animate?.([{ boxShadow: "0 0 0 0 rgba(143,191,154,0.0)" }, { boxShadow: "0 0 0 6px rgba(143,191,154,0.45)" }, { boxShadow: "0 0 0 0 rgba(143,191,154,0)" }], { duration: 1400 });
-    });
-  }
+  /* ---------- Inicio de la página ---------- */
 
-  /* ---------- Init ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     $("#year").textContent = new Date().getFullYear();
 
-    renderSkills();
-    renderMVV();
-    renderMethod();
     renderServices();
+    renderMethod();
     renderJourney();
-    renderTestimonials();
 
     initNav();
-    initCarousel();
-    initParticles();
-    initCursorGlow();
-    initCardGlow();
+    initCatalog();
+    initPaint();
     initForm();
-    initServiceLinks();
-    initReveal();          // después del render para observar también las tarjetas nuevas
   });
 })();
