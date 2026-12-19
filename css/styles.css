@@ -226,12 +226,20 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .section--ink .btn--line:hover { background: var(--paper); color: var(--ink); }
 
 /* ---------- Pie ---------- */
-.footer { padding: 3rem 0 2rem; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--ink-soft); }
-.footer__inner { display: grid; gap: 0.6rem; }
-.footer__inner p { margin: 0; max-width: none; }
-.footer__brand { font-weight: 700; color: var(--ink); }
-.footer a { color: var(--ink); }
-.footer__legal { margin-top: 1rem !important; font-size: 0.82rem; }
+.footer { background: var(--paper); color: var(--ink); border-top: 1px solid var(--rule); padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem; font-size: 0.95rem; }
+.footer__grid { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 2.5rem; }
+.footer__col p { margin: 0 0 0.6rem; max-width: none; }
+.footer__col a { color: var(--ink); text-decoration: none; }
+.footer__col a:hover { color: var(--blue); }
+.footer__name { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; margin: 0 0 0.8rem !important; }
+.footer__tagline { max-width: 22ch !important; color: var(--ink-soft); }
+.footer__title { font-size: 0.95rem; font-weight: 700; margin: 0 0 1rem; color: var(--ink); }
+.footer__social { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; gap: 0.7rem; }
+.footer__social a { width: 42px; height: 42px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; color: var(--ink); transition: background-color 0.25s, color 0.25s; }
+.footer__social a:hover { background: var(--ink); color: var(--paper); }
+.footer__social svg { width: 20px; height: 20px; }
+.footer__bottom { margin-top: 4rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--ink-soft); }
+.footer__bottom p { margin: 0; max-width: none; }
 
 /* ---------- WhatsApp flotante ---------- */
 .wa-float {
@@ -261,6 +269,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .about, .contact { grid-template-columns: 1fr; }
   .svc__detail { grid-template-columns: 1fr; gap: 1.5rem; }
   .principles { grid-template-columns: 1fr 1fr; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .svc__row { grid-template-columns: 1fr auto; }
