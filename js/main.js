@@ -14,18 +14,18 @@
 
   const CONTACT = { waNumber: "56985633009", email: "creativa.arteterapia@gmail.com" };
 
-  const PRICE_TALLER = {
-    online: "$120.000",
-    home: "$160.000",
-    onlineSession: "$20.000 por sesión",
-    homeSession: "$25.000 por sesión"
-  };
+  // Worker de Cloudflare (API de servicios, precios y consultas). Sin barra final.
+  // Mientras tenga el texto de ejemplo, la web usa solo los datos de este archivo.
+  const API_BASE = "https://arte-terapia-admin.arte-terapia-admin.workers.dev";
+  const API_ENABLED = !API_BASE.includes("TU-SUBDOMINIO");
 
-  const SERVICES = [
+
+  let SERVICES = [
     {
       id: "semillas", name: "Semillas", quote: "Jugar, imaginar y moverse para empezar a nombrar lo que se siente.",
       age: "4 a 7 años", format: "Exclusivo con adulto acompañante · bloques de 30 a 35 min",
       duration: "30 a 45 minutos por sesión", modality: "Domicilio como primera opción", priced: true,
+      prices: { tallerOnline: "$120.000", tallerHome: "$160.000", sessionOnline: "$20.000", sessionHome: "$25.000" },
       sessions: [
         ["Pintar y esperar", "Practicar la espera y la inhibición de impulsos mediante la interacción con los colores."],
         ["Mis emociones tienen color", "Nombrar emociones y asociarlas a colores y gestos."],
@@ -39,6 +39,7 @@
       id: "exploradores", name: "Exploradores", quote: "Retos creativos para concentrarse, planear y probar nuevas soluciones.",
       age: "7 a 14 años", format: "Grupo pequeño o individual · 60 minutos",
       duration: "60 minutos", modality: "Cualquiera; domicilio si el niño se cansa frente a pantalla", priced: true,
+      prices: { tallerOnline: "$120.000", tallerHome: "$160.000", sessionOnline: "$20.000", sessionHome: "$25.000" },
       sessions: [
         ["Ritmo y atención", "Mantener la atención y coordinar cuerpo y música."],
         ["Mis emociones en movimiento", "Reconocer emociones y cambiar de estrategia al regularlas."],
@@ -52,6 +53,7 @@
       id: "descubridores", name: "Descubridores", quote: "Un lugar sin notas ni juicios para explorar quién eres.",
       age: "14 a 21 años", format: "Grupal o individual · 60 minutos",
       duration: "60 minutos", modality: "Online para grupos; domicilio para procesos individuales", priced: true,
+      prices: { tallerOnline: "$120.000", tallerHome: "$160.000", sessionOnline: "$20.000", sessionHome: "$25.000" },
       sessions: [
         ["Reconocimiento emocional", "Identificar y expresar emociones y sensaciones."],
         ["Identidad y autoconocimiento", "Reconocer intereses, fortalezas y valores."],
@@ -65,6 +67,7 @@
       id: "volver-a-crear", name: "Volver a crear", quote: "Seis semanas para escuchar tu voz interior y recuperar el gusto de crear.",
       age: "21 años en adelante", format: "Individual · 90 minutos",
       duration: "90 minutos", modality: "Online y domicilio, para quien lo prefiera", priced: true,
+      prices: { tallerOnline: "$120.000", tallerHome: "$160.000", sessionOnline: "$20.000", sessionHome: "$25.000" },
       sessions: [
         ["Seguridad e identidad", "Instalar el hábito reduciendo la autocrítica y reconociendo gustos y valores propios."],
         ["Poder e integridad", "Identificar bloqueos creativos y alinear acciones con los valores personales."],
@@ -102,7 +105,7 @@
   ];
 
   const JOURNEY = [
-    { title: "Escribes", text: "Cuéntanos qué buscas desde el formulario de contacto." },
+    { title: "Escribes", text: "Cuéntanos qué buscas desde el formulario de contacto o por el WhatsApp." },
     { title: "Respondemos", text: "Te escribimos en un máximo de 2 días hábiles, por correo o WhatsApp." },
     { title: "Conversamos", text: "Una primera entrevista para conocer tu motivo y tus objetivos. En menores, con madre, padre o tutor." },
     { title: "Empezamos", text: "Comenzamos con un plan, horario y valores acordados." }
@@ -113,8 +116,8 @@
   function renderServices() {
     $("#services").innerHTML = SERVICES.map((s) => {
       const prices = s.priced
-        ? `<span class="svc__cell"><small>Online</small><strong>${PRICE_TALLER.online}</strong></span>
-           <span class="svc__cell"><small>A domicilio</small><strong>${PRICE_TALLER.home}</strong></span>`
+        ? `<span class="svc__cell"><small>Online</small><strong>${esc(s.prices.tallerOnline)}</strong></span>
+           <span class="svc__cell"><small>A domicilio</small><strong>${esc(s.prices.tallerHome)}</strong></span>`
         : `<span class="svc__cell"><small>Online</small><strong>A confirmar</strong></span>
            <span class="svc__cell"><small>A domicilio</small><strong>A confirmar</strong></span>`;
 
@@ -130,8 +133,10 @@
 
       const priceBlock = s.priced
         ? `<div class="svc__prices">
-             <p><strong>Taller de 6 sesiones:</strong> online ${PRICE_TALLER.online} · a domicilio ${PRICE_TALLER.home}</p>
-             <p>Por sesión suelta: online ${PRICE_TALLER.onlineSession.replace(" por sesión", "")} · a domicilio ${PRICE_TALLER.homeSession.replace(" por sesión", "")}</p>
+             <p><strong>Taller de 6 sesiones</strong></p>
+             <p>Online ${esc(s.prices.tallerOnline)}, a domicilio ${esc(s.prices.tallerHome)}</p>
+             <p><strong>Sesión suelta</strong></p>
+             <p>Online ${esc(s.prices.sessionOnline)}, a domicilio ${esc(s.prices.sessionHome)}</p>
            </div>`
         : "";
 
@@ -151,12 +156,11 @@
           <div>
             <div class="svc__detail">
               <div>
-                <h4>Detalles</h4>
-                <p class="svc__meta"><strong>Formato:</strong> ${esc(s.format)}</p>
-                ${s.duration ? `<p class="svc__meta"><strong>Duración:</strong> ${esc(s.duration)}</p>` : ""}
-                <p class="svc__meta"><strong>Modalidad:</strong> ${esc(s.modality)}</p>
+                <p class="svc__meta"><strong>Formato</strong> ${esc(s.format)}</p>
+                ${s.duration ? `<p class="svc__meta"><strong>Duración</strong> ${esc(s.duration)}</p>` : ""}
+                <p class="svc__meta"><strong>Modalidad</strong> ${esc(s.modality)}</p>
                 ${priceBlock}
-                <p class="svc__cta"><a class="btn btn--red btn--sm" href="#contacto" data-service="${s.id}">Quiero este espacio</a></p>
+                <p class="svc__cta"><a class="btn btn--sm" href="#contacto" data-service="${s.id}">Quiero este espacio</a></p>
               </div>
               ${sessions}
             </div>
@@ -186,6 +190,74 @@
         <h3>${esc(j.title)}</h3>
         <p>${esc(j.text)}</p>
       </li>`).join("");
+  }
+
+  function renderServiceOptions() {
+    const sel = $("#fService");
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Aún no lo tengo claro · quiero orientación</option>' +
+      SERVICES.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.age)})</option>`).join("");
+    if ([...sel.options].some((o) => o.value === current)) sel.value = current;
+  }
+
+  // Textos editables desde el panel: reemplazan el contenido de los elementos con data-text.
+  function applyTexts(texts) {
+    Object.entries(texts).forEach(([key, value]) => {
+      if (!value) return;
+      document.querySelectorAll(`[data-text="${key}"]`).forEach((el) => { el.textContent = value; });
+    });
+  }
+
+  // Colores guardados desde el panel. Si un valor no es un color válido, se usa el original.
+  const COLOR_VARS = {
+    color_semillas: "--c-semillas",
+    color_exploradores: "--c-exploradores",
+    color_descubridores: "--c-descubridores",
+    color_volver: "--c-volver",
+    color_individual: "--c-individual",
+    color_quienes: "--c-quienes",
+    color_contacto: "--c-contacto",
+    color_ink: "--ink"
+  };
+  const SWATCH_KEYS = ["color_semillas", "color_exploradores", "color_descubridores", "color_volver", "color_individual", "color_quienes", "color_contacto"];
+
+  function applyColors(texts) {
+    const root = document.documentElement;
+    const valid = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
+    Object.entries(COLOR_VARS).forEach(([key, cssVar]) => {
+      if (valid(texts[key])) root.style.setProperty(cssVar, texts[key]);
+    });
+    // Las hojas del selector toman los mismos colores, en el mismo orden
+    $$(".hojas span").forEach((span, i) => {
+      const key = SWATCH_KEYS[i];
+      if (key && valid(texts[key])) span.style.setProperty("--c", texts[key]);
+    });
+    // Si ya hay un color elegido en la portada, se actualiza a su nuevo valor
+    const checked = $(".hojas input:checked");
+    if (checked) {
+      const hex = getComputedStyle($$(".hojas span")[Number(checked.value)]).getPropertyValue("--c").trim();
+      if (hex) root.style.setProperty("--hoy", hex);
+    }
+  }
+
+  // Reemplaza los datos de respaldo por los que están guardados en Cloudflare.
+  // Si no hay conexión o la respuesta no es válida, queda lo que ya se mostró.
+  async function loadRemoteCatalog() {
+    if (!API_ENABLED) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/catalog`);
+      if (!res.ok) return;
+      const data = await res.json();
+      applyTexts(data.texts || {});
+      applyColors(data.texts || {});
+      if (!Array.isArray(data.services) || data.services.length === 0) return;
+      SERVICES = data.services;
+      renderServices();
+      renderServiceOptions();
+    } catch (_) {
+      /* sin conexión: se mantiene el contenido de respaldo */
+    }
   }
 
   /* ---------- Catálogo: abrir y cerrar cada servicio ---------- */
@@ -238,9 +310,9 @@
     if (!canvas || reduceMotion) return;
 
     const ctx = canvas.getContext("2d");
-    const PIGMENTS = ["#2a3bff", "#ff4f1f", "#ffc61a"];
-    let pigment = 0;
     let w = 0, h = 0, last = null;
+    // El trazo usa el color elegido en el selector "Elige tu color de hoy"
+    const currentColor = () => getComputedStyle(document.documentElement).getPropertyValue("--hoy").trim() || "#f4b1b0";
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -256,7 +328,7 @@
       const p = { x: e.clientX - r.left, y: e.clientY - r.top };
       if (last) {
         const speed = Math.hypot(p.x - last.x, p.y - last.y);
-        ctx.strokeStyle = PIGMENTS[pigment];
+        ctx.strokeStyle = currentColor();
         ctx.lineCap = "round";
         ctx.lineWidth = Math.min(40, Math.max(6, speed * 0.8));
         ctx.globalAlpha = 0.85;
@@ -269,7 +341,6 @@
       last = p;
     });
     hero.addEventListener("pointerleave", () => { last = null; });
-    hero.addEventListener("pointerdown", () => { pigment = (pigment + 1) % PIGMENTS.length; });
 
     // La pintura se desvanece poco a poco, para que el lienzo siempre quede limpio
     (function fade() {
@@ -283,6 +354,17 @@
   }
 
   /* ---------- Formulario ---------- */
+
+  // Guarda la consulta en Cloudflare sin bloquear el envío por WhatsApp o correo.
+  function saveLead(lead) {
+    if (!API_ENABLED) return;
+    fetch(`${API_BASE}/api/leads`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...lead, website: "" }),
+      keepalive: true
+    }).catch(() => {});
+  }
 
   function initForm() {
     const form = $("#contactForm");
@@ -299,11 +381,15 @@
 
     const validators = {
       fName: (v) => (v.trim().length >= 2 ? "" : "Escribe tu nombre."),
-      fContact: (v) => {
+      fEmail: (v) => {
         const t = v.trim();
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
-        const isPhone = /^\+?[\d\s-]{8,}$/.test(t);
-        return isEmail || isPhone ? "" : "Ingresa un correo o un número de WhatsApp válido.";
+        if (!t && !$("#fWhatsapp").value.trim()) return "Escribe un correo o un número de WhatsApp.";
+        return !t || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? "" : "Revisa el correo electrónico.";
+      },
+      fWhatsapp: (v) => {
+        const t = v.trim();
+        if (!t) return "";
+        return /^\+?[\d\s-]{8,}$/.test(t) ? "" : "Revisa el número de WhatsApp.";
       },
       fConsent: (_, el) => (el.checked ? "" : "Necesitamos tu consentimiento para contactarte.")
     };
@@ -327,13 +413,22 @@
       const lines = [
         "Hola, quisiera solicitar una entrevista.",
         `Nombre: ${data.get("name").trim()}`,
-        `Contacto: ${data.get("contact").trim()}`,
+        `Correo: ${(data.get("email") || "").trim() || "—"}`,
+        `WhatsApp: ${(data.get("whatsapp") || "").trim() || "—"}`,
         `Solicito para: ${data.get("who")}`,
         `Taller de interés: ${serviceLabel}`
       ];
       const msg = data.get("message").trim();
       if (msg) lines.push(`Mensaje: ${msg}`);
       const text = lines.join("\n");
+
+      saveLead({
+        name: data.get("name").trim(),
+        contact: [(data.get("email") || "").trim(), (data.get("whatsapp") || "").trim()].filter(Boolean).join(" · "),
+        who: data.get("who") || "",
+        service: data.get("service") || "",
+        message: msg || ""
+      });
 
       $("#sendWa").href = `https://wa.me/${CONTACT.waNumber}?text=${encodeURIComponent(text)}`;
       $("#sendMail").href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Solicitud de entrevista · Creativa arteterapia")}&body=${encodeURIComponent(text)}`;
@@ -354,16 +449,34 @@
 
   /* ---------- Inicio de la página ---------- */
 
+  /* ---------- Portada: elegir el color de hoy ---------- */
+
+  function initHeroColor() {
+    const COLORS = ["Rojo", "Naranja", "Amarillo", "Verde", "Celeste", "Índigo", "Violeta"];
+    const hexes = $$(".hojas span").map((el) => getComputedStyle(el).getPropertyValue("--c").trim());
+    const answer = $("#colorAnswer");
+    const choose = (i) => {
+      document.documentElement.style.setProperty("--hoy", hexes[i]);
+      document.documentElement.style.setProperty("--giro", `${i * 20}deg`);
+      answer.textContent = `Hoy, ${COLORS[i].toLowerCase()}. No hay respuesta correcta.`;
+    };
+    $$(".hojas input").forEach((input) => input.addEventListener("change", () => choose(Number(input.value))));
+    choose(Number($(".hojas input:checked").value));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     $("#year").textContent = new Date().getFullYear();
 
     renderServices();
+    renderServiceOptions();
     renderMethod();
     renderJourney();
 
     initNav();
     initCatalog();
     initPaint();
+    initHeroColor();
     initForm();
+    loadRemoteCatalog();
   });
 })();

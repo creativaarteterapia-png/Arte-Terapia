@@ -1,0 +1,14 @@
+{
+  "name": "arte-terapia-admin",
+  "private": true,
+  "description": "API y panel de administración de Creativa arteterapia (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "db:schema": "wrangler d1 execute arte-terapia-db --remote --file=schema.sql",
+    "db:seed": "wrangler d1 execute arte-terapia-db --remote --file=seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

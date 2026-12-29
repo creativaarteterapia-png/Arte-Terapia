@@ -1,0 +1,18 @@
+name = "arte-terapia-admin"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Permite importar el HTML del panel como texto
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+
+[vars]
+ALLOWED_ORIGIN = "https://creativaarteterapia-png.github.io"
+
+# La base se crea con: npx wrangler d1 create arte-terapia-db
+# y el id que devuelve se pega en database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "arte-terapia-db"
+database_id = "fedc31ef-d958-4b0f-b635-f6ecf70ae544"
