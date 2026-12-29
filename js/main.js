@@ -114,7 +114,8 @@
   /* ---------- Render ---------- */
 
   function renderServices() {
-    $("#services").innerHTML = SERVICES.map((s) => {
+    $("#services").innerHTML = SERVICES.map((s, i) => {
+      const open = i === 0; // el primer servicio viene desplegado
       const prices = s.priced
         ? `<span class="svc__cell"><small>Online</small><strong>${esc(s.prices.tallerOnline)}</strong></span>
            <span class="svc__cell"><small>A domicilio</small><strong>${esc(s.prices.tallerHome)}</strong></span>`
@@ -141,8 +142,8 @@
         : "";
 
       return `
-      <article class="svc" id="${s.id}">
-        <button class="svc__row" type="button" aria-expanded="false" aria-controls="${s.id}-panel">
+      <article class="svc${open ? " is-open" : ""}" id="${s.id}">
+        <button class="svc__row" type="button" aria-expanded="${open}" aria-controls="${s.id}-panel">
           <span class="svc__cell">
             <span class="svc__name">${esc(s.name)}</span>
             <span class="svc__quote">${esc(s.quote)}</span>
@@ -152,7 +153,7 @@
           <span class="svc__toggle" aria-hidden="true">+</span>
         </button>
 
-        <div class="svc__panel" id="${s.id}-panel" inert>
+        <div class="svc__panel" id="${s.id}-panel"${open ? "" : " inert"}>
           <div>
             <div class="svc__detail">
               <div>
@@ -294,6 +295,7 @@
 
     const setOpen = (open) => {
       menu.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     };
@@ -452,16 +454,20 @@
   /* ---------- Portada: elegir el color de hoy ---------- */
 
   function initHeroColor() {
+    // Cada visita o recarga empieza sin color elegido; al elegir uno, queda mientras se navega.
     const COLORS = ["Rojo", "Naranja", "Amarillo", "Verde", "Celeste", "Índigo", "Violeta"];
     const hexes = $$(".hojas span").map((el) => getComputedStyle(el).getPropertyValue("--c").trim());
     const answer = $("#colorAnswer");
+    const root = document.documentElement;
     const choose = (i) => {
-      document.documentElement.style.setProperty("--hoy", hexes[i]);
-      document.documentElement.style.setProperty("--giro", `${i * 20}deg`);
+      root.style.setProperty("--hoy", hexes[i]);
+      root.style.setProperty("--giro", `${i * 20}deg`);
       answer.textContent = `Hoy, ${COLORS[i].toLowerCase()}. No hay respuesta correcta.`;
     };
-    $$(".hojas input").forEach((input) => input.addEventListener("change", () => choose(Number(input.value))));
-    choose(Number($(".hojas input:checked").value));
+    $$(".hojas input").forEach((input) => {
+      input.checked = false;
+      input.addEventListener("change", () => choose(Number(input.value)));
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
