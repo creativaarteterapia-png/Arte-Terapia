@@ -38,7 +38,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); scrollbar-width: none; -ms-overflow-style: none; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar { display: none; }
 
 body {
@@ -346,6 +346,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     transition: transform 0.45s var(--ease);
   }
   .nav__menu.is-open { transform: none; pointer-events: auto; }
+  body.menu-open { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
   .nav__menu a {
     display: block; padding: 1rem 1.2rem; border-radius: 999px;
     font-size: 1.15rem; font-weight: 600; color: var(--ink); text-decoration: none;
