@@ -293,14 +293,34 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Al abrir se fija el body en la posición actual (evita que la página se mueva detrás del menú en iOS)
+    let lockedY = 0;
     const setOpen = (open) => {
+      const wasOpen = menu.classList.contains("is-open");
+      if (open === wasOpen) return;
+      if (open) lockedY = window.scrollY; // leer antes de fijar el body
       menu.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
+      if (open) {
+        document.body.style.top = `-${lockedY}px`;
+      } else {
+        document.body.style.top = "";
+        window.scrollTo({ top: lockedY, left: 0, behavior: "instant" });
+      }
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     };
     burger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
-    menu.addEventListener("click", (e) => { if (e.target.matches("a")) setOpen(false); });
+    menu.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      const id = a.getAttribute("href");
+      if (!id || !id.startsWith("#")) return;
+      e.preventDefault();
+      setOpen(false);
+      const target = document.querySelector(id);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
