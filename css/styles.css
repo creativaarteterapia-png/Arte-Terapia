@@ -7,7 +7,7 @@
 
 :root {
   /* Fondos y textos */
-  --hoy: #f4b1b0;            /* color elegido en la portada */
+  --hoy: #dac2ea;            /* violeta inicial de la portada, sin color elegido */
   --hero: color-mix(in srgb, var(--hoy) 42%, #fff); /* portada y barra: color aclarado */
   --paper: #ffffff;          /* fondo general y pie */
   --ink: #36424f;            /* títulos, textos, botones */
@@ -335,8 +335,23 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .journey { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
 }
 @media (max-width: 900px) {
-  .nav__menu, .nav__cta { display: none; }
-  .nav__menu.is-open { display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--hero); padding: 1.5rem var(--pad); border-bottom: 1px solid var(--rule); gap: 1.2rem; }
+  .nav__cta { display: none; }
+  .burger, .brand { position: relative; z-index: 70; }
+  .nav__menu {
+    display: flex; flex-direction: column; gap: 0.3rem; margin: 0;
+    position: fixed; inset: 0; z-index: 60;
+    width: 100vw; height: 100svh; overflow-y: auto;
+    padding: calc(var(--nav-h) + 1.5rem) var(--pad) 2rem; background: #fff;
+    transform: translateX(-100%); pointer-events: none;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav__menu.is-open { transform: none; pointer-events: auto; }
+  .nav__menu a {
+    display: block; padding: 1rem 1.2rem; border-radius: 999px;
+    font-size: 1.15rem; font-weight: 600; color: var(--ink); text-decoration: none;
+  }
+  .nav__menu a:hover, .nav__menu a:active, .nav__menu a:focus-visible { background: var(--hoy); text-decoration: none; }
+  body.menu-open { overflow: hidden; }
   .burger { display: block; }
   .who__grid { grid-template-columns: 1fr; }
   .method-wrap { grid-template-columns: 1fr; }
@@ -415,3 +430,16 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .about__media figcaption strong { color: var(--ink); }
 .about__role { color: var(--ink); font-weight: 600; font-size: 0.82rem; }
 .about__bio { color: var(--ink-soft); }
+
+/* ---------- Portada en teléfonos ---------- */
+@media (max-width: 700px) {
+  .hero { min-height: 100svh; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
+  .hero__swirl {
+    left: 50%; top: 58%; right: auto; bottom: auto; opacity: 0.6;
+    width: max(104vw, 104svh); max-width: none;
+    transform: translate(-50%, -50%) rotate(calc(-133deg + var(--giro, 0deg)));
+  }
+  .hero__title { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+  .hero__lead { font-size: 1.05rem; }
+}
+
