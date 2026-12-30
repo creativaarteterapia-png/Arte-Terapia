@@ -9,6 +9,7 @@ globs = ["**/*.html"]
 
 [vars]
 ALLOWED_ORIGIN = "https://creativaarteterapia-png.github.io"
+LEAD_EMAIL = "creativa.arteterapia@gmail.com"
 
 # La base se crea con: npx wrangler d1 create arte-terapia-db
 # y el id que devuelve se pega en database_id.

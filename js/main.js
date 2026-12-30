@@ -274,12 +274,6 @@
       $(".svc__panel", card).inert = !open;
     });
 
-    // Preselecciona el servicio en el formulario al usar "Quiero este espacio"
-    $("#services").addEventListener("click", (e) => {
-      const link = e.target.closest("[data-service]");
-      if (!link) return;
-      $("#fService").value = link.dataset.service;
-    });
   }
 
   /* ---------- Navegación ---------- */
@@ -388,30 +382,79 @@
     }).catch(() => {});
   }
 
+  // Valida el correo: estructura básica, sin saltos de línea ni caracteres de control, y largos máximos (RFC 5321)
+  function emailError(raw) {
+    if (typeof raw !== "string") return "Escribe un correo electrónico válido.";
+    const t = raw.trim();
+    if (t.length > 254 || /[\x00-\x1f\x7f\s]/.test(t) || /%0[ad]/i.test(t)) return "Escribe un correo electrónico válido.";
+    const parts = t.split("@");
+    if (parts.length !== 2) return "Escribe un correo electrónico válido.";
+    const [local, domain] = parts;
+    if (!local || local.length > 64) return "Escribe un correo electrónico válido.";
+    if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return "Escribe un correo electrónico válido.";
+    if (!/^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~.-]+$/.test(local)) return "Escribe un correo electrónico válido.";
+    const labels = domain.split(".");
+    if (labels.length < 2 || !/^[A-Za-z]{2,}$/.test(labels[labels.length - 1])) return "Escribe un correo electrónico válido.";
+    const okLabel = (l) => l.length >= 1 && l.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(l);
+    if (!labels.every(okLabel)) return "Escribe un correo electrónico válido.";
+    return "";
+  }
+
+  /* ---------- Modal reutilizable ----------
+     Uso: const m = createModal(el, { onClose, onOpen });
+     - Cierra con cualquier elemento [data-close] dentro del modal, con Escape o tocando el fondo.
+     - m.open(), m.close() y m.isOpen() */
+  function createModal(modal, { onOpen, onClose } = {}) {
+    const isOpen = () => !modal.hidden;
+    const open = () => {
+      if (isOpen()) return;
+      modal.hidden = false;
+      onOpen && onOpen();
+    };
+    const close = () => {
+      if (!isOpen()) return;
+      modal.hidden = true;
+      onClose && onClose();
+    };
+    modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    return { open, close, isOpen };
+  }
+
   function initForm() {
     const form = $("#contactForm");
-    const result = $("#formResult");
+    // El correo y el teléfono se validan al enviar; después se corrigen mientras se escribe
+    let formSubmitted = false;
+    const confirmModal = createModal($("#formModal"), {
+      onOpen: () => $("#formModal .modal__box .btn").focus()
+    });
 
     const setError = (id, msg) => {
       const el = $("#" + id);
       const field = el.closest(".field") || el.parentElement;
       field.classList.toggle("is-invalid", !!msg);
       const err = form.querySelector(`[data-error-for="${id}"]`);
-      if (err) err.textContent = msg || "";
+      if (id === "fName") {
+        // El mensaje del nombre aparece dentro del campo (como guía)
+        el.placeholder = msg || "Tu nombre";
+        if (err) err.textContent = "";
+      } else if (err) {
+        err.textContent = msg || "";
+      }
       return !msg;
     };
 
     const validators = {
-      fName: (v) => (v.trim().length >= 2 ? "" : "Escribe tu nombre."),
+      fName: (v) => (v.trim().length < 2 ? "Escribe tu nombre." : v.trim().length > 30 ? "Máximo 30 caracteres." : /^[\p{L} ]+$/u.test(v.trim()) ? "" : "Usa solo letras."),
       fEmail: (v) => {
         const t = v.trim();
-        if (!t && !$("#fWhatsapp").value.trim()) return "Escribe un correo o un número de WhatsApp.";
-        return !t || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? "" : "Revisa el correo electrónico.";
+        if (!t && !$("#fWhatsapp").value.trim()) return "Escribe un correo electrónico válido.";
+        return !t ? "" : emailError(t);
       },
       fWhatsapp: (v) => {
-        const t = v.trim();
-        if (!t) return "";
-        return /^\+?[\d\s-]{8,}$/.test(t) ? "" : "Revisa el número de WhatsApp.";
+        const digits = v.replace(/\D/g, "");
+        if (!digits) return "";
+        return digits.length === 8 ? "" : "Escribe los 8 dígitos del teléfono.";
       },
       fConsent: (_, el) => (el.checked ? "" : "Necesitamos tu consentimiento para contactarte.")
     };
@@ -419,6 +462,7 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       let ok = true;
+      formSubmitted = true;
       for (const [id, check] of Object.entries(validators)) {
         const el = $("#" + id);
         ok = setError(id, check(el.value ?? "", el)) && ok;
@@ -444,28 +488,107 @@
       if (msg) lines.push(`Mensaje: ${msg}`);
       const text = lines.join("\n");
 
+      const email = (data.get("email") || "").trim().toLowerCase();
+      const phoneDigits = (data.get("whatsapp") || "").replace(/\D/g, "");
+      const whatsapp = phoneDigits ? `+56 9 ${phoneDigits.slice(0, 4)} ${phoneDigits.slice(4)}` : "";
       saveLead({
         name: data.get("name").trim(),
-        contact: [(data.get("email") || "").trim(), (data.get("whatsapp") || "").trim()].filter(Boolean).join(" · "),
+        contact: [email, whatsapp].filter(Boolean).join(" · "),
+        email,
+        whatsapp,
         who: data.get("who") || "",
         service: data.get("service") || "",
+        servicio: serviceLabel,
         message: msg || ""
       });
 
-      $("#sendWa").href = `https://wa.me/${CONTACT.waNumber}?text=${encodeURIComponent(text)}`;
-      $("#sendMail").href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Solicitud de entrevista · Creativa arteterapia")}&body=${encodeURIComponent(text)}`;
-
-      result.hidden = false;
-      result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      form.reset();
+      window.closeServicioModal && window.closeServicioModal();
+      confirmModal.open();
     });
 
     form.addEventListener("input", (e) => {
       const id = e.target.id;
+      if (id === "fWhatsapp") {
+        // 8 dígitos con un espacio después del cuarto: 1234 5678
+        const pos = e.target.selectionStart;
+        const before = e.target.value;
+        const digitsBefore = before.slice(0, pos).replace(/\D/g, "").length;
+        let digits = before.replace(/\D/g, "");
+        // El primer dígito no puede ser 1 ni 2: se descartan al escribir
+        while (digits && /[12]/.test(digits[0])) digits = digits.slice(1);
+        digits = digits.slice(0, 8);
+        const formatted = digits.length > 4 ? `${digits.slice(0, 4)} ${digits.slice(4)}` : digits;
+        if (formatted !== before) {
+          e.target.value = formatted;
+          let newPos = 0, seen = 0;
+          while (newPos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[newPos])) seen++; newPos++; }
+          e.target.setSelectionRange(newPos, newPos);
+        }
+      }
+      if (id === "fEmail") {
+        // El correo siempre se ve en minúsculas, mientras se escribe
+        const pos = e.target.selectionStart;
+        const before = e.target.value;
+        const lower = before.toLowerCase();
+        if (lower !== before) {
+          e.target.value = lower;
+          e.target.setSelectionRange(pos, pos);
+        }
+      }
+      if (id === "fName") {
+        // Solo letras y espacios: se quitan números y símbolos al escribir
+        // Cada palabra empieza con mayúscula y el resto va en minúscula
+        const pos = e.target.selectionStart;
+        const before = e.target.value;
+        const clean = before.replace(/[^\p{L} ]/gu, "").toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, sp, c) => sp + c.toUpperCase());
+        if (clean !== before) {
+          e.target.value = clean;
+          // Mantiene el cursor donde estaba mientras se escribe
+          const shift = clean.length - before.length;
+          e.target.setSelectionRange(pos + shift, pos + shift);
+        }
+      }
+      if (id === "fEmail" || id === "fWhatsapp") {
+        // Solo el botón Enviar muestra el error; al escribir únicamente se quita si ya quedó bien
+        if (validators[id](e.target.value ?? "", e.target) === "") setError(id, "");
+        return;
+      }
       if (validators[id]) setError(id, validators[id](e.target.value ?? "", e.target));
     });
     form.addEventListener("change", (e) => {
       if (e.target.id === "fConsent") setError("fConsent", validators.fConsent("", e.target));
-      result.hidden = true;
+    });
+  }
+
+  /* ---------- Formulario en modal (desde "Quiero este espacio") ---------- */
+
+  function initServicioModal() {
+    const content = $("#servicioModalContent");
+    const form = $("#contactForm");
+    // Marca donde vuelve el formulario al cerrar el modal
+    const slot = document.createElement("div");
+    slot.hidden = true;
+    form.before(slot);
+
+    const modal = createModal($("#servicioModal"), {
+      onOpen: () => {
+        content.append(form);
+        const first = form.querySelector("input, select, textarea");
+        first && first.focus({ preventScroll: true });
+      },
+      onClose: () => slot.before(form)
+    });
+    window.closeServicioModal = modal.close;
+
+    // Un solo listener en el documento (renderServices se puede volver a ejecutar)
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-service]");
+      if (link && link.closest("#services")) {
+        e.preventDefault();
+        $("#fService").value = link.dataset.service;
+        modal.open();
+      }
     });
   }
 
@@ -499,6 +622,7 @@
     renderJourney();
 
     initNav();
+    initServicioModal();
     initCatalog();
     initPaint();
     initHeroColor();

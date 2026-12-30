@@ -213,8 +213,8 @@
 
         <form class="form" id="contactForm" novalidate>
           <div class="field">
-            <label for="fName">Nombre</label>
-            <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Tu nombre">
+            <label for="fName">Nombre y Apellido</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required maxlength="30" placeholder="Tu nombre">
             <span class="field__error" data-error-for="fName"></span>
           </div>
 
@@ -225,8 +225,11 @@
           </div>
 
           <div class="field">
-            <label for="fWhatsapp">WhatsApp</label>
-            <input id="fWhatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+569…">
+            <label for="fWhatsapp">Teléfono</label>
+            <div class="phone">
+              <span class="phone__prefix" aria-hidden="true"><svg class="phone__flag" viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="300" fill="#fff"/><rect y="300" width="900" height="300" fill="#d52b1e"/><rect width="300" height="300" fill="#0039a6"/><path d="M150 52l16 49h52l-42 30 16 49-42-30-42 30 16-49-42-30h52z" fill="#fff"/></svg><span>+56 9</span></span>
+              <input id="fWhatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="1234 5678" maxlength="9" aria-label="Número de 8 dígitos, sin +56 9">
+            </div>
             <span class="field__error" data-error-for="fWhatsapp"></span>
           </div>
 
@@ -253,7 +256,8 @@
 
           <div class="field">
             <label for="fMsg">Cuéntanos brevemente <span class="optional">(opcional)</span></label>
-            <textarea id="fMsg" name="message" rows="3" placeholder="Qué te gustaría trabajar, qué te trae hoy…"></textarea>
+            <textarea id="fMsg" name="message" rows="3" maxlength="2000" placeholder="Qué te gustaría trabajar, qué te trae hoy…"></textarea>
+            <span class="field__hint">2000 caracteres</span>
           </div>
 
           <label class="check">
@@ -262,15 +266,8 @@
           </label>
           <span class="field__error" data-error-for="fConsent"></span>
 
-          <button class="btn btn--block" type="submit">Preparar solicitud</button>
+          <button class="btn btn--block" type="submit">Enviar</button>
 
-          <div class="form__result" id="formResult" hidden>
-            <p><strong>Gracias.</strong> Tu solicitud está lista. Envíala por el canal que prefieras y te responderemos en un máximo de 2 días hábiles.</p>
-            <div class="form__result-actions">
-              <a class="btn btn--line btn--sm" id="sendWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-              <a class="btn btn--line btn--sm" id="sendMail" href="#">Enviar por correo</a>
-            </div>
-          </div>
         </form>
       </div>
     </section>
@@ -326,5 +323,24 @@
   </a>
 
   <script src="js/main.js"></script>
+<div class="modal modal--form" id="servicioModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box modal__box--form" role="dialog" aria-modal="true" aria-label="Solicitar un espacio">
+    <button class="modal__x" type="button" data-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div id="servicioModalContent"></div>
+  </div>
+</div>
+<div class="modal" id="formModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Confirmación de solicitud">
+    <button class="modal__x" type="button" data-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <p><strong>Gracias.</strong> Tu solicitud está lista. Envíala por el canal que prefieras y te responderemos en un máximo de 2 días hábiles.</p>
+    <div class="modal__actions"><button class="btn btn--primary" type="button" data-close>Cerrar</button></div>
+  </div>
+</div>
 </body>
 </html>
