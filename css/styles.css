@@ -114,7 +114,9 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
 .brand img { height: 72px; width: auto; object-fit: contain; }
-.brand__name { font-family: var(--serif); font-weight: 400; font-size: 2.1rem; line-height: 1; color: var(--ink); letter-spacing: 0; }
+.brand__name { font-family: var(--serif); font-weight: 400; font-size: 2.31rem; line-height: 1; color: var(--ink); letter-spacing: 0; }
+.brand__name { display: grid; grid-template-rows: 3fr 2fr; height: 72px; align-items: center; justify-items: center; text-align: center; }
+.brand__sub { font-family: var(--sans, inherit); font-size: 0.924rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.2; margin-top: 0.15rem; color: var(--ink-soft); }
 .nav__menu { display: flex; gap: 1.8rem; margin-left: auto; }
 .nav__menu a { text-decoration: none; font-size: 0.95rem; font-weight: 500; }
 .nav__menu a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -143,7 +145,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .hero__actions { display: flex; align-items: center; gap: 1.8rem; flex-wrap: wrap; margin-top: 2rem; }
 
 /* ---------- Secciones ---------- */
-.section { padding: clamp(5rem, 10vw, 9rem) 0; }
+.section { padding: clamp(2.5rem, 4.5vw, 4rem) 0; }
 .section--rule { border-top: 1px solid var(--rule); }
 .section--tint { background: var(--tint); }
 .section--ink { background: var(--c-contacto); color: var(--ink); } /* sección de contacto */
@@ -158,6 +160,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .who__icon { display: block; height: 210px; width: auto; max-width: 100%; }
 .who__icon--ninos { height: 120px; }
 .who__link { display: inline-block; margin-top: auto; padding-top: 1.4rem; align-self: flex-start; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+/* Textos de "Para quién": botón + que despliega el resto del texto */
+.who__more-btn { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 32px; margin: 0 0 0 0.3rem; padding: 0 0.9rem; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.who__more-btn:hover { background: var(--ink); color: #fff; }
+.who__more-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.who__rest { margin: 0.9rem 0 0; }
 .who__item--blue { border-color: var(--c-exploradores); }
 .who__item--red { border-color: var(--c-descubridores); }
 .who__item--sun { border-color: var(--c-volver); }
@@ -473,3 +480,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .modal__box--form { width: min(560px, 100%); max-height: none; padding: 0; background: transparent; box-shadow: none; text-align: left; }
 .modal__box--form .modal__x { top: 10px; right: 10px; z-index: 2; background: #fff; }
 .modal__box--form #servicioModalContent .form { box-shadow: 0 24px 60px -30px rgba(21, 21, 21, 0.45); }
+
+/* Espacio entre el banner de "Para quién" y el título de "Servicios": igual al de título a tarjetas (64 px) */
+.who { padding-bottom: 24px; }
+#servicios { padding-top: 24px; }

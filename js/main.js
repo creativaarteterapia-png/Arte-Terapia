@@ -87,13 +87,13 @@
   const METHOD = [
     { title: "Sentirse a salvo",
       text: "Un encuadre claro y un ambiente protegido para probar y equivocarse.",
-      basis: "Neurocepción de seguridad (Porges, 2011): reduce la hipervigilancia y libera recursos para explorar." },
+      basis: "“En el acto artístico, esa seguridad psicológica, entendida como poder asumir riesgos sin temor a consecuencias negativas, se vincula con una mayor implicación creativa (Nurturing creativity in comfort, 2026)”."},
     { title: "Explorar creando",
       text: "Propuestas artísticas y juegos adaptados a cada edad, que desafían la memoria de trabajo, el control inhibitorio y la flexibilidad cognitiva.",
-      basis: "Andamiaje de funciones ejecutivas en la zona de desarrollo próximo, con estímulos multisensoriales y alternancia entre juego libre y consigna (Diamond & Ling, 2016)." },
+      basis: "Andamiaje de funciones ejecutivas con retos graduales y un clima emocional seguro, alternando juego libre y consigna (Diamond y Ling, 2016)." },
     { title: "Reflexionar y llevarlo a la vida",
       text: "Conversar sobre lo vivido, reconocer cambios y elegir un pequeño paso.",
-      basis: "Mentalización, integración narrativa y consolidación de la agencia personal mediante metas acotadas." }
+      basis: "“Crear una imagen permite externalizar lo que se siente y mirarlo a distancia, lo que favorece la mentalización, es decir, comprender los propios estados internos y los de otros (Verfaille, 2016; Parkinson et al., 2024)”." }
   ];
 
   const PRINCIPLES = [
@@ -203,10 +203,58 @@
   }
 
   // Textos editables desde el panel: reemplazan el contenido de los elementos con data-text.
+  // Textos de "Para quién": se muestra la primera frase y un botón + despliega el resto
+  function buildWho(el, full) {
+    el.dataset.full = full;
+    const key = el.dataset.text;
+    el.parentElement.querySelectorAll(`.who__more-btn[data-for="${key}"], .who__rest[data-for="${key}"]`).forEach((n) => n.remove());
+    // Misma cantidad de texto visible en todas las tarjetas: corte en el último espacio antes de 110 caracteres
+    const LIMIT = 110;
+    const cut = full.length > LIMIT ? full.lastIndexOf(" ", LIMIT) : -1;
+    const m = cut > 0 ? [null, full.slice(cut + 1)] : null;
+    el.textContent = m ? `${full.slice(0, cut)}…` : full;
+    if (!m) return;
+
+    const id = `${key}-rest`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "who__more-btn";
+    btn.dataset.for = key;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", id);
+    btn.textContent = "Lee más +";
+
+    const rest = document.createElement("p");
+    rest.className = "who__rest";
+    rest.id = id;
+    rest.dataset.for = key;
+    rest.hidden = true;
+    rest.textContent = m[1];
+
+    el.append(" ", btn);
+    el.after(rest);
+  }
+
   function applyTexts(texts) {
     Object.entries(texts).forEach(([key, value]) => {
       if (!value) return;
-      document.querySelectorAll(`[data-text="${key}"]`).forEach((el) => { el.textContent = value; });
+      document.querySelectorAll(`[data-text="${key}"]`).forEach((el) => {
+        if (/^who_\d_text$/.test(key)) buildWho(el, value);
+        else el.textContent = value;
+      });
+    });
+  }
+
+  function initWhoMore() {
+    $$('[data-text^="who_"][data-text$="_text"]').forEach((el) => buildWho(el, el.textContent.trim()));
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".who__more-btn");
+      if (!btn) return;
+      const rest = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("is-open", open);
+      rest.hidden = !open;
     });
   }
 
@@ -616,6 +664,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     $("#year").textContent = new Date().getFullYear();
 
+    initWhoMore();
     renderServices();
     renderServiceOptions();
     renderMethod();
