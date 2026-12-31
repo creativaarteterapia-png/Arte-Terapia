@@ -484,7 +484,7 @@
       const err = form.querySelector(`[data-error-for="${id}"]`);
       if (id === "fName") {
         // El mensaje del nombre aparece dentro del campo (como guía)
-        el.placeholder = msg || "Tu nombre";
+        el.placeholder = msg || "Ingresa tu nombre y apellido";
         if (err) err.textContent = "";
       } else if (err) {
         err.textContent = msg || "";
